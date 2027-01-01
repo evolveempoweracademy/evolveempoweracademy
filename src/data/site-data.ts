@@ -56,8 +56,7 @@ export const SITE = {
   email: "nabanitadey@evolveempoweracademy.com",
   emailAlt: "evolveempoweracademy@gmail.com",
   address: "11th Floor, Tower 2, Phoenix Fountainhead, Plot No. 207, Nagar Road, Viman Nagar, Pune – 411014",
-  addressSecondary: "Amanora Gold Towers, Amanora Park Town, Magarpatta, Hadapsar, Pune – 411028",
-  addressShort: "Viman Nagar & Hadapsar, Pune",
+  addressShort: "Viman Nagar, Pune",
   hours: "Mon – Sat · 9:00 AM – 6:00 PM",
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Phoenix+Fountainhead,+Viman+Nagar,+Pune+411014&output=embed",
@@ -637,7 +636,7 @@ export const FAQS = [
   },
   {
     q: "Where are offline classes held?",
-    a: "At Phoenix Fountainhead, Viman Nagar (Pune 411014) and Amanora Gold Towers, Hadapsar (Pune 411028). Live online batches are also available.",
+    a: "At Phoenix Fountainhead, Viman Nagar, Pune – 411014. Live online batches are also available.",
   },
   {
     q: "Do you help with Cabin Crew & job placements?",

@@ -51,12 +51,12 @@ export const metadata: Metadata = {
     "Evolve and Empower Academy",
     "Personality Development Pune",
     "Cabin Crew Training Pune",
-    "Spoken English Hadapsar",
+    "Spoken English Viman Nagar Pune",
     "Interview Preparation Pune",
     "Grooming Classes Pune",
     "Garbh Sanskar Yoga Pune",
     "Dr. Nabanita Dey",
-    "Amanora Park Town academy",
+    "Phoenix Fountainhead Viman Nagar academy",
   ],
   openGraph: {
     type: "website",
@@ -85,10 +85,10 @@ const jsonLd = {
   },
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Amanora Gold Towers, Amanora Park Town, Magarpatta, Hadapsar",
+    streetAddress: "11th Floor, Tower 2, Phoenix Fountainhead, Plot No. 207, Nagar Road, Viman Nagar",
     addressLocality: "Pune",
     addressRegion: "Maharashtra",
-    postalCode: "411028",
+    postalCode: "411014",
     addressCountry: "IN",
   },
   aggregateRating: {

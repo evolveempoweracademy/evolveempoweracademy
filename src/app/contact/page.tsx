@@ -19,8 +19,8 @@ export default function ContactPage() {
             <span className="italic font-normal text-ivory-200">Journey</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-ivory-200/80">
-            Book a free consultation, inquire about our 45-day flagship batch, or visit our campus
-            in Amanora Park Town, Pune.
+            Book a free consultation, inquire about our 45-day flagship batch, or visit our center
+            in Viman Nagar, Pune.
           </p>
         </div>
       </section>
@@ -45,10 +45,6 @@ export default function ContactPage() {
                         Viman Nagar Center
                       </p>
                       <p className="mt-1 font-medium text-navy-900">{SITE.address}</p>
-                      <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                        Hadapsar Center
-                      </p>
-                      <p className="mt-1 text-xs text-ink-secondary">{SITE.addressSecondary}</p>
                       <a
                         href={SITE.mapsLinkUrl}
                         target="_blank"
