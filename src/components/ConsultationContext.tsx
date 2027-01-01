@@ -14,10 +14,10 @@ const ConsultationContext = createContext<ConsultationContextValue | undefined>(
 
 export function ConsultationProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedCourse, setSelectedCourse] = useState("45-Day Employability & Personality Course");
+  const [selectedCourse, setSelectedCourse] = useState("General Counselling");
 
   const openModal = useCallback((course?: string) => {
-    setSelectedCourse(course ?? "45-Day Employability & Personality Course");
+    setSelectedCourse(course ?? "General Counselling");
     setIsOpen(true);
   }, []);
 

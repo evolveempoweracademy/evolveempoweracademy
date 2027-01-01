@@ -12,6 +12,8 @@ export interface Course {
   duration: string;
   format: string;
   level: string;
+  fee?: string;
+  homeDescription?: string;
   image: string;
   imageAlt: string;
   highlights: string[];
@@ -299,9 +301,12 @@ export const COURSES: Course[] = [
       "Get ready for the cabin, the counter and the terminal — grooming, communication, passenger handling, and airline interview preparation.",
     description:
       "Get ready for the cabin, the counter and the terminal. Airlines look closely at grooming, voice, attitude and the way you handle people. This programme prepares you for those expectations, from greeting a passenger to staying calm when a flight is delayed, and for the airline interview itself.",
-    duration: "Practical Intensive",
+    homeDescription:
+      "Prepare for a career in aviation with training in passenger services, airport operations, professional grooming, communication, customer experience and workplace readiness.",
+    duration: "4 Months",
     format: "Classroom · Viman Nagar, Pune",
-    level: "10+2 or equivalent",
+    level: "Eligibility: 10+2 or equivalent",
+    fee: "₹85,000",
     image: "/images/orbit-aviation.jpg",
     imageAlt: "Indian cabin crew member in a tailored navy blazer beside sunlit airport terminal windows",
     featured: true,
@@ -328,9 +333,12 @@ export const COURSES: Course[] = [
       "Learn how to welcome, serve and support guests with warmth, good manners, and calm service recovery.",
     description:
       "Great hospitality depends on how a guest feels. You learn how to welcome, serve and support guests with warmth and good manners, including on the days when something goes wrong and they need you most.",
-    duration: "Practical Intensive",
+    homeDescription:
+      "Develop the confidence and service skills to excel in hotels and hospitality. Master guest relations, service excellence, etiquette, communication and professional presentation.",
+    duration: "4 Months",
     format: "Classroom · Viman Nagar, Pune",
-    level: "10+2 or equivalent",
+    level: "Eligibility: 10+2 or equivalent",
+    fee: "₹85,000",
     image: "/images/orbit-grooming.jpg",
     imageAlt: "Poised Indian woman refining hospitality grooming and presentation in a sunlit studio",
     featured: true,
@@ -357,9 +365,12 @@ export const COURSES: Course[] = [
       "Build everyday office skills — emails, meetings, etiquette, teamwork, group discussions, and interview readiness.",
     description:
       "Build the skills that offices expect from day one. Many freshers hold a degree but have had little practice in emails, meetings, etiquette or teamwork. This programme builds those everyday office skills and prepares you for group discussions and interviews.",
-    duration: "Practical Intensive",
+    homeDescription:
+      "Build essential workplace competencies through business communication, spoken English, corporate etiquette, teamwork, digital productivity and professional behaviour.",
+    duration: "4 Months",
     format: "Classroom · Viman Nagar, Pune",
-    level: "10+2 or equivalent",
+    level: "Eligibility: 10+2 or equivalent",
+    fee: "₹85,000",
     image: "/images/leadership-coaching.jpg",
     imageAlt: "Indian executive mentor guiding young professionals around a sunlit conference table",
     featured: true,
@@ -386,9 +397,12 @@ export const COURSES: Course[] = [
       "Understand your strengths and interests, choose a direction, and build job-ready skills that work in any industry.",
     description:
       "PRP helps you understand your strengths and interests, choose a direction and build job-ready skills that work in any industry. It suits students without a fixed plan, graduates after a gap and people returning to work after a break.",
-    duration: "Practical Intensive",
+    homeDescription:
+      "A comprehensive career-development programme combining communication, personality development, emotional intelligence, adaptability and professional skills to prepare you for the world of work.",
+    duration: "6 Months",
     format: "Classroom · Viman Nagar, Pune",
-    level: "10+2, for any industry",
+    level: "Eligibility: 10+2; any industry",
+    fee: "₹1,20,000",
     image: "/images/interview-prep.jpg",
     imageAlt: "Supportive one-on-one career readiness mentoring session across a wooden desk",
     highlights: [
@@ -414,9 +428,12 @@ export const COURSES: Course[] = [
       "Communicate clearly, manage your emotions, and present yourself well through practical sessions and video-recorded feedback.",
     description:
       "This course helps you communicate clearly, manage your emotions and present yourself well. You practise in every session and use video recordings to see your own progress.",
-    duration: "Practical Sessions",
+    homeDescription:
+      "Transform your personality, confidence and self-expression through IQ, EQ, SQ and AQ, communication, grooming, mindfulness and interpersonal development.",
+    duration: "2 Months",
     format: "Classroom · Viman Nagar, Pune",
-    level: "Age 16 and above",
+    level: "Age 16+ · No qualification required",
+    fee: "₹24,999",
     image: "/images/program-personality.jpg",
     imageAlt: "Small-group personality development and presence workshop in a sunlit Pune classroom",
     highlights: [
@@ -445,9 +462,12 @@ export const COURSES: Course[] = [
       "Help teens notice how screen habits affect sleep, study, mood and self-esteem, and build a healthier balance they can keep.",
     description:
       "Use your screen. Don't let it use you. Phones and social media are part of teenage life. This course helps teens notice how their screen habits affect sleep, study, mood and self-esteem, and build a healthier balance they can keep.",
-    duration: "Online Programme",
+    homeDescription:
+      "Develop healthy digital habits, manage screen time, navigate social media responsibly and create a better balance between studies, sleep and everyday life.",
+    duration: "2 hrs/week",
     format: "Online",
-    level: "Ages 13 to 19",
+    level: "Ages 13–19",
+    fee: "₹15,000",
     image: "/images/program-soft-skills.jpg",
     imageAlt: "Young Indian students collaborating thoughtfully in a bright sunlit study room",
     highlights: [
@@ -470,9 +490,12 @@ export const COURSES: Course[] = [
       "Simple breathing, attention and relaxation techniques learners can use at home, in class, or before an important moment.",
     description:
       "Find your calm before the pressure finds you. Exams, expectations and busy days can leave the mind crowded. Learners practise simple breathing, attention and relaxation techniques they can use at home, in class or before an important moment.",
-    duration: "Online Programme",
+    homeDescription:
+      "Learn practical mindfulness, breathing and relaxation techniques to improve focus, manage stress, regulate emotions and develop a calmer approach to challenges.",
+    duration: "2 hrs/week",
     format: "Online",
-    level: "Ages 13 to 22",
+    level: "Ages 13–22",
+    fee: "₹15,000",
     image: "/images/orbit-yoga.jpg",
     imageAlt: "Calm mindfulness and breathing meditation practice in a sunlit wooden studio",
     highlights: [
@@ -496,9 +519,12 @@ export const COURSES: Course[] = [
       "Build practical skills to manage strong emotions, think clearly under pressure, and recover after disappointment.",
     description:
       "Bend, recover and keep moving forward. Setbacks are part of study, work and relationships. This course builds the skills to manage strong emotions, think clearly under pressure and recover after disappointment.",
-    duration: "Online Programme",
+    homeDescription:
+      "Strengthen emotional resilience, self-awareness, positive thinking and coping skills to navigate academic, personal and professional challenges with confidence.",
+    duration: "2 hrs/week",
     format: "Online",
-    level: "Ages 16 to 28",
+    level: "Ages 16–28",
+    fee: "₹15,000",
     image: "/images/spoken-english.jpg",
     imageAlt: "Calm, supportive mentorship conversation in a sunlit warm studio",
     highlights: [
@@ -521,9 +547,12 @@ export const COURSES: Course[] = [
       "Teens put together a personal toolkit of everyday habits for body care, feelings, friendships, and knowing when to ask for support.",
     description:
       "Small daily habits for a stronger you. Growing up brings changes in body, feelings and friendships. Teens put together a personal toolkit of everyday habits that help them look after themselves and know when to ask for support.",
-    duration: "Online Programme",
+    homeDescription:
+      "Empower adolescents with practical self-care, hygiene, healthy routines, emotional awareness and positive lifestyle habits for a confident and balanced growing-up journey.",
+    duration: "2 hrs/week",
     format: "Online",
-    level: "Ages 13 to 19",
+    level: "Ages 13–19",
+    fee: "₹15,000",
     image: "/images/orbit-speaking.jpg",
     imageAlt: "Young Indian learners having an open supportive discussion around a sunlit oak table",
     highlights: [
@@ -672,8 +701,8 @@ export const REVIEWS: Review[] = [
 
 export const FAQS = [
   {
-    q: "What is included in the 45-Day Program (₹25,000)?",
-    a: "50–60 hours across 7 modules — personality, grooming, spoken English, interview prep, leadership, GD, and soft skills — plus study material, mock interviews, and placement support.",
+    q: "What are the programme fees and durations?",
+    a: "Aviation, Hospitality, and Corporate Professional Excellence are 4 Months (₹85,000 each). PRP is 6 Months (₹1,20,000), Personality Excellence & Mastery is 2 Months (₹24,999), and all 4 online Wellbeing programmes are 2 hrs/week (₹15,000 each).",
   },
   {
     q: "Where are offline classes held?",

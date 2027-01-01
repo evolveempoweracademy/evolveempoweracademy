@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description:
-    "Transform your confidence, communication, and career with Dr. Nabanita Dey at Evolve & Empower Academy, Pune. Short-term 45-day employability training, Cabin Crew preparation, Spoken English, Grooming, Leadership, and Garbh Sanskar.",
+    "Build confidence, career readiness, and emotional resilience with Dr. Nabanita Dey and Mousumi Deb at Evolve & Empower Academy, Pune. Programmes in Aviation, Hospitality, Corporate Excellence, PRP, Personality Mastery, and Teen Wellbeing.",
   keywords: [
     "Evolve and Empower Academy",
     "Personality Development Pune",

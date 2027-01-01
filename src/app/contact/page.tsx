@@ -19,7 +19,7 @@ export default function ContactPage() {
             <span className="italic font-normal text-ivory-200">Journey</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-ivory-200/80">
-            Book a free consultation, inquire about our 45-day flagship batch, or visit our center
+            Book a free consultation, ask about any of our programmes, or visit our center
             in Viman Nagar, Pune.
           </p>
         </div>

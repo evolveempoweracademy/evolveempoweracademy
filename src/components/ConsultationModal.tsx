@@ -190,14 +190,12 @@ export function ConsultationModal() {
                       onChange={(e) => setSelectedCourse(e.target.value)}
                       className="w-full rounded-xl border border-ivory-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 outline-none transition-colors focus:border-navy-900"
                     >
-                      <option value="45-Day Employability & Personality Course">
-                        45-Day Employability &amp; Personality Course (₹25,000)
-                      </option>
                       {COURSES.map((c) => (
                         <option key={c.slug} value={c.title}>
                           {c.title}
                         </option>
                       ))}
+                      <option value="Corporate Solutions">Corporate Solutions</option>
                       <option value="General Counselling">General Counselling / Not Sure Yet</option>
                     </select>
                   </div>

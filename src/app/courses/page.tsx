@@ -17,8 +17,8 @@ export default function CoursesPage() {
             <span className="italic font-normal text-ivory-200">Real Results</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory-200/80">
-            Choose an individual skill track or join our flagship 45-day employability intensive
-            covering personality, communication, grooming, and mock interviews.
+            Explore our Professional Excellence and online Wellbeing &amp; Personal Development
+            programmes designed for real career and life readiness.
           </p>
         </div>
       </section>

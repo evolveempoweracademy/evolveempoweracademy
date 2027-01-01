@@ -65,7 +65,7 @@ export function Footer() {
                 { href: "/", label: "Home" },
                 { href: "/courses", label: "All Courses" },
                 { href: "/career-readiness-centre", label: "Career Support" },
-                { href: "/#flagship", label: "45-Day Flagship" },
+                { href: "/#flagship", label: "Professional Excellence" },
                 { href: "/about", label: "About Dr. Dey" },
                 { href: "/testimonials", label: "Google Reviews" },
                 { href: "/contact", label: "Contact" },

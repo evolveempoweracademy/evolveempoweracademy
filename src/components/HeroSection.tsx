@@ -11,7 +11,7 @@ export function HeroSection() {
   return (
     <div className="relative bg-ivory-100">
       <CabinToSkyFilmHero
-        onBookClick={() => openModal("45-Day Employability & Personality Course")}
+        onBookClick={() => openModal("General Counselling")}
       />
       <AnimatedStats />
     </div>

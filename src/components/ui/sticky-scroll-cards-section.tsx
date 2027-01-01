@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
 export interface StickyScrollCardItem {
@@ -10,6 +12,8 @@ export interface StickyScrollCardItem {
   title: string;
   description: string;
   meta: string;
+  fee?: string;
+  href?: string;
   image: string;
   imageAlt: string;
   imagePosition?: string;
@@ -58,12 +62,30 @@ function StickyCard({
           </div>
 
           <div className="mt-8 md:mt-0">
-            <h3 className="font-display text-3xl font-semibold leading-[1.08] sm:text-4xl lg:text-[2.65rem]">
+            <h3 className="font-display text-3xl font-semibold leading-[1.08] sm:text-4xl lg:text-[2.5rem]">
               {item.title}
             </h3>
             <p className="mt-3.5 max-w-md text-sm leading-relaxed opacity-75 sm:text-[15px]">
               {item.description}
             </p>
+            {(item.fee || item.href) && (
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-current/15 pt-4">
+                {item.fee && (
+                  <p className="font-display text-2xl font-semibold lining-nums tabular-nums sm:text-3xl">
+                    {item.fee}
+                  </p>
+                )}
+                {item.href && (
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] opacity-85 transition-opacity hover:opacity-100"
+                  >
+                    View Details
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

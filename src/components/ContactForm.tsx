@@ -11,7 +11,7 @@ interface ContactFormProps {
 }
 
 export function ContactForm({
-  defaultProgram = "45-Day Employability & Personality Course",
+  defaultProgram = "General Consultation",
   compact = false,
 }: ContactFormProps) {
   const [name, setName] = useState("");
@@ -150,14 +150,12 @@ export function ContactForm({
             onChange={(e) => setProgram(e.target.value)}
             className="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-4 py-3 text-sm text-navy-900 outline-none transition-colors focus:border-navy-900 focus:bg-white"
           >
-            <option value="45-Day Employability & Personality Course">
-              45-Day Employability &amp; Personality Course
-            </option>
             {COURSES.map((c) => (
               <option key={c.slug} value={c.title}>
                 {c.title}
               </option>
             ))}
+            <option value="Corporate Solutions">Corporate Solutions</option>
             <option value="General Consultation">General Consultation</option>
           </select>
         </div>

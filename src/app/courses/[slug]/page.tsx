@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Clock,
+  IndianRupee,
   MapPin,
   Users,
   Award,
@@ -75,7 +76,7 @@ export default async function CourseDetailPage({
                 {course.description}
               </p>
 
-              <div className="grid grid-cols-1 gap-3 pt-3 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 pt-3 sm:grid-cols-4">
                 <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
                   <Clock className="h-4 w-4 text-ivory-200/80" />
                   <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory-200/60">
@@ -93,10 +94,21 @@ export default async function CourseDetailPage({
                 <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
                   <Users className="h-4 w-4 text-ivory-200/80" />
                   <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory-200/60">
-                    Level
+                    Eligibility
                   </p>
                   <p className="text-xs font-semibold text-ivory-50">{course.level}</p>
                 </div>
+                {course.fee && (
+                  <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
+                    <IndianRupee className="h-4 w-4 text-ivory-200/80" />
+                    <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory-200/60">
+                      Programme Fee
+                    </p>
+                    <p className="text-xs font-semibold lining-nums tabular-nums text-ivory-50">
+                      {course.fee}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
 
