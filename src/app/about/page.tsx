@@ -192,11 +192,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Trainer Experience & Certifications */}
+      {/* Trainer Experience */}
       <section className="border-t border-ivory-300 bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <h2 className="mb-10 text-center font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-            Trainer Experience &amp; Certifications
+            Trainer Experience
           </h2>
           <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
             {TRAINER_EXPERIENCE_LOGOS.map((brand) => (
