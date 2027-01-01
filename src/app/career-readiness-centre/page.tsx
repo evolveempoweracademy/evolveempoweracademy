@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/StructuredData";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/site-data";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Reveal } from "@/components/MotionPrimitives";
 
-export const metadata: Metadata = {
-  title: "Career Readiness Centre",
-  description:
-    "Career Support & Placement Assistance at Evolve & Empower Academy, Pune — career counseling, CV building, mock interviews, workplace readiness, employer connect, and post-training guidance.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Career Support & Interview Preparation Pune | EEA",
+  description: "Explore career counselling, CV preparation, mock interviews and placement assistance at Evolve & Empower Academy in Viman Nagar, Pune.",
+  path: "/career-readiness-centre",
+});
 
 const SERVICES = [
   {
@@ -59,6 +61,7 @@ const SERVICES = [
 export default function CareerReadinessCentrePage() {
   return (
     <>
+      <PageSchema name="Career Support & Interview Preparation Pune" path="/career-readiness-centre" type="WebPage" />
       {/* Hero */}
       <section className="relative bg-navy-950 pb-20 pt-32 text-ivory-50 lg:pb-28 lg:pt-40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">

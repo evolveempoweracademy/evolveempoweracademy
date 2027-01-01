@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { COURSES, SITE } from "@/data/site-data";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -10,15 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/testimonials",
     "/contact",
   ].map((route) => ({
-    url: `${SITE.url}${route}`,
-    lastModified: new Date("2027-01-01"),
+    url: absoluteUrl(route || "/"),
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1 : 0.85,
   }));
 
   const courseRoutes = COURSES.map((course) => ({
     url: `${SITE.url}/courses/${course.slug}`,
-    lastModified: new Date("2027-01-01"),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

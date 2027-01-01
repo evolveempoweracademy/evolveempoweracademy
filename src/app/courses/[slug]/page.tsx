@@ -1,3 +1,5 @@
+import { courseMetadata, courseQuestions, courseSchema, faqSchema } from "@/lib/seo";
+import { PageSchema, StructuredData } from "@/components/StructuredData";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -26,16 +28,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const course = COURSES.find((c) => c.slug === slug);
-  if (!course) return { title: "Program Not Found" };
-  return {
-    title: course.title,
-    description: course.summary,
-    openGraph: {
-      title: `${course.title} | ${SITE.name}`,
-      description: course.summary,
-      images: [{ url: course.image }],
-    },
-  };
+  if (!course) notFound();
+  return courseMetadata(course);
 }
 
 export default async function CourseDetailPage({
@@ -47,6 +41,9 @@ export default async function CourseDetailPage({
   const course = COURSES.find((c) => c.slug === slug);
   if (!course) notFound();
 
+  const questions = courseQuestions(course);
+  const path = `/courses/${course.slug}`;
+
   const related = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);
   const isWellbeing = course.category === "Wellbeing & Personal Development";
   const mentor = isWellbeing
@@ -55,6 +52,9 @@ export default async function CourseDetailPage({
 
   return (
     <>
+      <PageSchema name={course.title} path={path} course />
+      <StructuredData data={courseSchema(course)} />
+      <StructuredData data={faqSchema(questions, path)} />
       {/* Course Hero */}
       <section className="relative bg-navy-950 text-ivory-50 pt-28 pb-16 lg:pt-36 lg:pb-20">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
@@ -259,6 +259,22 @@ export default async function CourseDetailPage({
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-16" aria-labelledby="course-faq-title">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <h2 id="course-faq-title" className="font-display text-3xl font-semibold text-navy-900">
+            Questions about {course.shortTitle}
+          </h2>
+          <dl className="mt-8 divide-y divide-ivory-300">
+            {questions.map(({ q, a }) => (
+              <div key={q} className="py-5">
+                <dt className="font-semibold text-navy-900">{q}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

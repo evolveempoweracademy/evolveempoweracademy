@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/StructuredData";
 import Image from "next/image";
 import { Check } from "lucide-react";
 import {
   ABOUT_CONTENT,
   FOUNDER,
   MOUSUMI_DEB,
-  SITE,
   TRAINER_EXPERIENCE_LOGOS,
 } from "@/data/site-data";
 import { CertificatesGallery } from "@/components/CertificatesGallery";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description: `About ${SITE.name} in Pune — meet Dr. Nabanita Dey and Mousumi Deb, our Four Intelligences approach, mindfulness-led training, vision, mission, and certifications.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About Our Trainers | Evolve & Empower Academy Pune",
+  description: "Meet Dr. Nabanita Dey and Mousumi Deb. Learn about our trainers, qualifications and approach to career and personality development in Pune.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <PageSchema name="About Our Trainers" path="/about" type="AboutPage" />
       {/* Hero */}
       <section className="relative bg-navy-950 pb-20 pt-32 text-ivory-50 lg:pb-24 lg:pt-40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">

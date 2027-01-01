@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/StructuredData";
 import Image from "next/image";
 import { Star, Quote } from "lucide-react";
-import { REVIEWS, SITE } from "@/data/site-data";
+import { REVIEWS } from "@/data/site-data";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 
-export const metadata: Metadata = {
-  title: "Student Reviews & Stories",
-  description: `Read verified 5.0-star Google reviews from students and trainees at ${SITE.name}, Pune.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Student Reviews | Evolve & Empower Academy Pune",
+  description: "Read learner feedback about Evolve & Empower Academy in Pune and explore classroom photos, training experiences and student stories.",
+  path: "/testimonials",
+});
 
 const GALLERY = [
   { src: "/images/eea-classroom-lecture.jpg", caption: "Aviation Classroom Lecture" },
@@ -21,6 +24,7 @@ const GALLERY = [
 export default function TestimonialsPage() {
   return (
     <>
+      <PageSchema name="Student Reviews" path="/testimonials" type="CollectionPage" />
       <section className="relative bg-navy-950 text-ivory-50 pt-32 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
         <div className="absolute inset-0 editorial-grid opacity-35 pointer-events-none" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">

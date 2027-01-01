@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { PageSchema } from "@/components/StructuredData";
 import { MapPin, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/site-data";
 import { ContactForm } from "@/components/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact & Free Consultation",
-  description: `Visit ${SITE.name} at ${SITE.address} or call ${SITE.phoneDisplay} to book your free consultation.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact & Free Consultation | Evolve & Empower Pune",
+  description: "Book a free course consultation at Evolve & Empower Academy in Viman Nagar, Pune. Call +91 91680 21714, WhatsApp us or send an enquiry.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <PageSchema name="Contact & Free Consultation" path="/contact" type="ContactPage" />
       <section className="relative bg-navy-950 text-ivory-50 pt-32 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
         <div className="absolute inset-0 editorial-grid opacity-35 pointer-events-none" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">

@@ -1,8 +1,10 @@
+import { HOME_SEO, pageMetadata, faqSchema } from "@/lib/seo";
+import { PageSchema, StructuredData } from "@/components/StructuredData";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
-import { FOUNDER, MOUSUMI_DEB, REVIEWS, SITE } from "@/data/site-data";
+import { FAQS, FOUNDER, MOUSUMI_DEB, REVIEWS, SITE } from "@/data/site-data";
 import { HeroSection } from "@/components/HeroSection";
 import { FlagshipSection } from "@/components/FlagshipSection";
 import { CertificatesGallery } from "@/components/CertificatesGallery";
@@ -10,11 +12,32 @@ import { FrequentlyAskedQuestions } from "@/components/sections/frequently-asked
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Reveal } from "@/components/MotionPrimitives";
 
+export const metadata = pageMetadata(HOME_SEO);
+
 export default function HomePage() {
   return (
     <>
+      <PageSchema name={HOME_SEO.title} path="/" />
+      <StructuredData data={faqSchema(FAQS, "/")} />
       {/* 1. Cabin To Sky Film Hero + Stats Bar */}
       <HeroSection />
+
+      <section className="bg-ivory-100 py-12" aria-labelledby="academy-overview">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <h2 id="academy-overview" className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
+            Aviation, personality and career training in Pune
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-ink-secondary">
+            Evolve &amp; Empower Academy offers classroom training in aviation, hospitality,
+            corporate skills, career readiness and personality development in Viman Nagar, Pune.
+            Online wellbeing programmes are also available for teens and young adults.
+            Compare course fees, schedules and eligibility, or book a free consultation to discuss your goals.
+          </p>
+          <Link href="/courses" className="mt-5 inline-flex items-center gap-2 font-semibold text-navy-900 underline underline-offset-4">
+            Explore courses and fees <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
 
       {/* 2. Flagship 45-Day Program (Interactive Image Accordion) */}
       <FlagshipSection />

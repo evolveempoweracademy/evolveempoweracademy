@@ -49,7 +49,7 @@ export const SITE = {
   name: "Evolve & Empower Academy",
   shortName: "Evolve & Empower",
   tagline: "Confidence, Not Just a Course.",
-  url: "https://evolveempoweracademy.com",
+  url: "https://www.evolveempoweracademy.com",
   phoneDisplay: "+91 91680 21714",
   phoneRaw: "+919168021714",
   whatsappNumber: "919168021714",
