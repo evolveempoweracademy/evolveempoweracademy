@@ -127,21 +127,23 @@ export default function AboutPage() {
             Learn from Industry Experts
           </h2>
 
-          <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-12">
-            {/* Dr. Nabanita Dey */}
-            <article className="flex flex-col rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8">
-              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-2xl bg-ivory-200">
-                <Image
-                  src={FOUNDER.portrait}
-                  alt={FOUNDER.name}
-                  fill
-                  sizes="(min-width: 1024px) 540px, 100vw"
-                  className="object-cover object-top"
-                />
+          <div className="mt-12 space-y-10">
+            {/* Dr. Nabanita Dey — photo left, bio right */}
+            <article className="grid grid-cols-1 gap-8 rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+              <div className="lg:col-span-4">
+                <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[320px] overflow-hidden rounded-2xl bg-ivory-200 lg:mx-0">
+                  <Image
+                    src={FOUNDER.portrait}
+                    alt={FOUNDER.name}
+                    fill
+                    sizes="(min-width: 1024px) 320px, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
-              <div className="mt-7 space-y-4">
+              <div className="lg:col-span-8 space-y-4">
                 <div>
-                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+                  <h3 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
                     {FOUNDER.name}
                   </h3>
                   <p className="mt-1 text-sm italic text-ink-secondary">
@@ -151,7 +153,7 @@ export default function AboutPage() {
                 <p className="text-sm font-semibold text-navy-900">
                   {ABOUT_CONTENT.drNabanitaCredentials}
                 </p>
-                <div className="space-y-3 text-sm leading-relaxed text-ink-secondary">
+                <div className="space-y-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                   {ABOUT_CONTENT.drNabanitaLiveBio.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
@@ -159,20 +161,11 @@ export default function AboutPage() {
               </div>
             </article>
 
-            {/* Mousumi Deb */}
-            <article className="flex flex-col rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8">
-              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-2xl bg-ivory-200">
-                <Image
-                  src={MOUSUMI_DEB.portrait}
-                  alt={MOUSUMI_DEB.name}
-                  fill
-                  sizes="(min-width: 1024px) 540px, 100vw"
-                  className="object-cover object-top"
-                />
-              </div>
-              <div className="mt-7 space-y-4">
+            {/* Mousumi Deb — bio left, photo right */}
+            <article className="grid grid-cols-1 gap-8 rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+              <div className="order-2 space-y-4 lg:order-1 lg:col-span-8">
                 <div>
-                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+                  <h3 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
                     {MOUSUMI_DEB.name}
                   </h3>
                   <p className="mt-1 text-sm italic text-ink-secondary">{MOUSUMI_DEB.role}</p>
@@ -181,10 +174,21 @@ export default function AboutPage() {
                   {MOUSUMI_DEB.tagline}
                 </p>
                 <p className="text-sm font-semibold text-navy-900">{MOUSUMI_DEB.headline}</p>
-                <div className="space-y-3 text-sm leading-relaxed text-ink-secondary">
+                <div className="space-y-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                   <p>{MOUSUMI_DEB.bio}</p>
                   <p>{MOUSUMI_DEB.closing}</p>
                   <p className="font-medium text-navy-900">{MOUSUMI_DEB.motto}</p>
+                </div>
+              </div>
+              <div className="order-1 lg:order-2 lg:col-span-4">
+                <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[320px] overflow-hidden rounded-2xl bg-ivory-200 lg:ml-auto lg:mr-0">
+                  <Image
+                    src={MOUSUMI_DEB.portrait}
+                    alt={MOUSUMI_DEB.name}
+                    fill
+                    sizes="(min-width: 1024px) 320px, 100vw"
+                    className="object-cover object-top"
+                  />
                 </div>
               </div>
             </article>

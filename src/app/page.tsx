@@ -35,20 +35,22 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
+          <div className="space-y-10">
             <Reveal>
-              <article className="flex h-full flex-col">
-                <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-3xl border border-ivory-300 bg-ivory-200">
-                  <Image
-                    src={FOUNDER.portrait}
-                    alt={FOUNDER.name}
-                    fill
-                    sizes="(min-width: 1024px) 580px, 100vw"
-                    className="object-cover object-top"
-                  />
+              <article className="grid grid-cols-1 gap-8 rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                <div className="lg:col-span-4">
+                  <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[300px] overflow-hidden rounded-2xl bg-ivory-200 lg:mx-0">
+                    <Image
+                      src={FOUNDER.portrait}
+                      alt={FOUNDER.name}
+                      fill
+                      sizes="(min-width: 1024px) 300px, 100vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
                 </div>
-                <div className="mt-6 space-y-3">
-                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+                <div className="lg:col-span-8 space-y-3.5">
+                  <h3 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
                     {FOUNDER.name}
                   </h3>
                   <p className="text-sm italic text-ink-secondary">
@@ -57,7 +59,7 @@ export default function HomePage() {
                   <p className="text-sm font-semibold text-navy-900">
                     PhD · MSc in Yoga · Yoga Alliance USA Certified, Child Psychology, Ayurvedic Nutrition
                   </p>
-                  <p className="text-sm leading-relaxed text-ink-secondary">
+                  <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                     An Author, ex Air India Cabin Crew, Yoga Alliance USA Certified coach and Lead Trainer, with over 15 years of experience across aviation, hospitality and corporate training. Awarded by Air India.
                   </p>
                 </div>
@@ -65,23 +67,27 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <article className="flex h-full flex-col">
-                <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-3xl border border-ivory-300 bg-ivory-200">
-                  <Image
-                    src={MOUSUMI_DEB.portrait}
-                    alt={MOUSUMI_DEB.name}
-                    fill
-                    sizes="(min-width: 1024px) 580px, 100vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-                <div className="mt-6 space-y-3">
-                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+              <article className="grid grid-cols-1 gap-8 rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+                <div className="order-2 space-y-3.5 lg:order-1 lg:col-span-8">
+                  <h3 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
                     {MOUSUMI_DEB.name}
                   </h3>
                   <p className="text-sm italic text-ink-secondary">{MOUSUMI_DEB.role}</p>
                   <p className="text-sm font-semibold text-navy-900">{MOUSUMI_DEB.headline}</p>
-                  <p className="text-sm leading-relaxed text-ink-secondary">{MOUSUMI_DEB.bio}</p>
+                  <p className="max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+                    {MOUSUMI_DEB.bio}
+                  </p>
+                </div>
+                <div className="order-1 lg:order-2 lg:col-span-4">
+                  <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[300px] overflow-hidden rounded-2xl bg-ivory-200 lg:ml-auto lg:mr-0">
+                    <Image
+                      src={MOUSUMI_DEB.portrait}
+                      alt={MOUSUMI_DEB.name}
+                      fill
+                      sizes="(min-width: 1024px) 300px, 100vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
                 </div>
               </article>
             </Reveal>
