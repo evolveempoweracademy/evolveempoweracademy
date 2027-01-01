@@ -156,25 +156,6 @@ export function Navbar() {
                           );
                         })}
                       </div>
-
-                      <div className="mt-5 flex items-center justify-between border-t border-ivory-300 pt-4">
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sage-700">
-                            Flagship Intensive
-                          </p>
-                          <p className="text-sm text-navy-900">
-                            45-Day Personality Development &amp; Employability Skills · ₹25,000
-                          </p>
-                        </div>
-                        <Link
-                          href="/courses"
-                          onClick={() => setProgramsOpen(false)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-xs font-semibold text-ivory-50 transition-colors hover:bg-navy-800"
-                        >
-                          View All Programs
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
                     </div>
                   </motion.div>
                 )}
