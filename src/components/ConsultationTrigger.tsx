@@ -7,7 +7,7 @@ import { useConsultation } from "./ConsultationContext";
 interface ConsultationTriggerProps {
   label: string;
   course?: string;
-  variant?: "primary" | "gold" | "outline";
+  variant?: "primary" | "gold" | "outline" | "outline-light";
   className?: string;
 }
 
@@ -22,6 +22,8 @@ export function ConsultationTrigger({
   const styles =
     variant === "gold"
       ? "bg-ivory-50 text-navy-950 hover:bg-white"
+      : variant === "outline-light"
+      ? "border border-white/30 text-ivory-50 hover:border-ivory-50 hover:bg-white/10"
       : variant === "outline"
       ? "border border-navy-900/25 text-navy-900 hover:bg-navy-900 hover:text-ivory-50"
       : "bg-navy-900 text-ivory-50 hover:bg-navy-800";

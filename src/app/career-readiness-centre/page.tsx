@@ -82,8 +82,7 @@ export default function CareerReadinessCentrePage() {
               <ConsultationTrigger
                 label="Start Your Career Journey"
                 course="General Counselling"
-                variant="outline"
-                className="border-white/25 text-ivory-50 hover:border-ivory-50 hover:bg-white/10 hover:text-ivory-50"
+                variant="outline-light"
               />
             </div>
           </div>
