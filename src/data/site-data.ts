@@ -127,7 +127,7 @@ export const MOUSUMI_DEB = {
   tagline: "Empowering Minds · Building Resilience",
   headline:
     "MSc, M.Ed., NET and a Mental Wellbeing Coach with 10+ years of teaching experience.",
-  portrait: "/images/mousumi-deb.png",
+  portrait: "/images/mousumi-deb.jpg",
   bio: "With a background in Life Sciences and Education, she gives learners practical skills for the emotional, psychological and social challenges of modern life. Her approach combines education, mindfulness, self-awareness and everyday wellbeing strategies.",
   closing:
     "At EEA, we do not simply prepare people for jobs. We help them understand themselves, develop their potential and become the right person for the right role.",
