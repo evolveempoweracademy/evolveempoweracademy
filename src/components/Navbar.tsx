@@ -10,9 +10,8 @@ import { COURSES, SITE, type CourseCategory } from "@/data/site-data";
 import { useConsultation } from "./ConsultationContext";
 
 const CATEGORY_ORDER: CourseCategory[] = [
-  "Career & Communication",
-  "Aviation & Presence",
-  "Holistic Wellness",
+  "Professional Excellence",
+  "Wellbeing & Personal Development",
 ];
 
 const NAV_LINKS = [
@@ -128,10 +127,10 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.18, ease: "easeOut" }}
-                    className="absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-4"
+                    className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4"
                   >
                     <div className="rounded-2xl border border-ivory-300 bg-ivory-50 p-6 shadow-[0_24px_60px_-20px_rgba(15,31,40,0.28)]">
-                      <div className="grid grid-cols-3 gap-6">
+                      <div className="grid grid-cols-2 gap-6">
                         {CATEGORY_ORDER.map((category) => {
                           const items = COURSES.filter((c) => c.category === category);
                           return (

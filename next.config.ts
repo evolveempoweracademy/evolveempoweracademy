@@ -1,20 +1,34 @@
 import type { NextConfig } from "next";
 
 const legacyCourseRedirects = [
-  "personality-development",
-  "leadership-skills",
-  "spoken-english",
-  "interview-preparation",
-  "group-discussion",
-  "cabin-crew-training",
-  "grooming",
-  "soft-skill-training",
-  "garbh-sanskar",
-].map((slug) => ({
-  source: `/${slug}`,
-  destination: `/courses/${slug}`,
-  permanent: true,
-}));
+  { source: "/aviation-professional-excellence", destination: "/courses/aviation-professional-excellence" },
+  { source: "/hospitality-professional-excellence", destination: "/courses/hospitality-professional-excellence" },
+  { source: "/corporate-professional-excellence", destination: "/courses/corporate-professional-excellence" },
+  { source: "/professional-readiness-programme-prp", destination: "/courses/professional-readiness-programme-prp" },
+  { source: "/personality-excellence-mastery", destination: "/courses/personality-excellence-mastery" },
+  { source: "/digital-wellbeing-for-teens", destination: "/courses/digital-wellbeing-for-teens" },
+  { source: "/mindfulness-mental-resilience", destination: "/courses/mindfulness-mental-resilience" },
+  { source: "/mental-resilience-wellbeing-skills", destination: "/courses/mental-resilience-wellbeing-skills" },
+  { source: "/adolescent-self-care-toolkit", destination: "/courses/adolescent-self-care-toolkit" },
+  { source: "/cabin-crew-training", destination: "/courses/aviation-professional-excellence" },
+  { source: "/personality-development", destination: "/courses/personality-excellence-mastery" },
+  { source: "/leadership-skills", destination: "/courses/corporate-professional-excellence" },
+  { source: "/spoken-english", destination: "/courses/personality-excellence-mastery" },
+  { source: "/interview-preparation", destination: "/courses/professional-readiness-programme-prp" },
+  { source: "/group-discussion", destination: "/courses/corporate-professional-excellence" },
+  { source: "/grooming", destination: "/courses/hospitality-professional-excellence" },
+  { source: "/soft-skill-training", destination: "/courses/corporate-professional-excellence" },
+  { source: "/garbh-sanskar", destination: "/courses/mindfulness-mental-resilience" },
+  { source: "/courses/cabin-crew-training", destination: "/courses/aviation-professional-excellence" },
+  { source: "/courses/personality-development", destination: "/courses/personality-excellence-mastery" },
+  { source: "/courses/leadership-skills", destination: "/courses/corporate-professional-excellence" },
+  { source: "/courses/spoken-english", destination: "/courses/personality-excellence-mastery" },
+  { source: "/courses/interview-preparation", destination: "/courses/professional-readiness-programme-prp" },
+  { source: "/courses/group-discussion", destination: "/courses/corporate-professional-excellence" },
+  { source: "/courses/grooming", destination: "/courses/hospitality-professional-excellence" },
+  { source: "/courses/soft-skill-training", destination: "/courses/corporate-professional-excellence" },
+  { source: "/courses/garbh-sanskar", destination: "/courses/mindfulness-mental-resilience" },
+].map((r) => ({ ...r, permanent: true }));
 
 const nextConfig: NextConfig = {
   turbopack: {

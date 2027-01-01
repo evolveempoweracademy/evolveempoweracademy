@@ -4,14 +4,13 @@ import { ProgramsExplorer } from "@/components/ProgramsExplorer";
 
 export const metadata: Metadata = {
   title: "Programs & Courses",
-  description: `Explore all 9 short-term training programs at ${SITE.name} — Cabin Crew Training, Personality Development, Spoken English, Interview Preparation, Group Discussion, Grooming, Leadership, Soft Skills, and Garbh Sanskar.`,
+  description: `Explore all 9 programmes at ${SITE.name} — Aviation, Hospitality & Corporate Professional Excellence, Professional Readiness Programme, Personality Excellence & Mastery, Digital Wellbeing for Teens, Mindfulness & Mental Resilience, Mental Resilience & Wellbeing Skills, and Adolescent Self-Care Toolkit.`,
 };
 
 export default function CoursesPage() {
   return (
     <>
-      <section className="relative bg-navy-950 text-ivory-50 pt-32 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 editorial-grid opacity-40 pointer-events-none" />
+      <section className="relative bg-navy-950 text-ivory-50 pt-32 pb-16 lg:pt-36 lg:pb-20">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <h1 className="font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
             Short-Term Programs Built for{" "}

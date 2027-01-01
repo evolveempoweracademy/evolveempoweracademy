@@ -11,9 +11,8 @@ type FilterOption = "All" | CourseCategory;
 
 const FILTERS: FilterOption[] = [
   "All",
-  "Career & Communication",
-  "Aviation & Presence",
-  "Holistic Wellness",
+  "Professional Excellence",
+  "Wellbeing & Personal Development",
 ];
 
 export function ProgramsExplorer() {

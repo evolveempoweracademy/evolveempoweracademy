@@ -11,7 +11,7 @@ import {
   Users,
   Award,
 } from "lucide-react";
-import { COURSES, FOUNDER, SITE } from "@/data/site-data";
+import { COURSES, FOUNDER, MOUSUMI_DEB, SITE } from "@/data/site-data";
 import { ContactForm } from "@/components/ContactForm";
 
 export async function generateStaticParams() {
@@ -47,12 +47,15 @@ export default async function CourseDetailPage({
   if (!course) notFound();
 
   const related = COURSES.filter((c) => c.slug !== course.slug).slice(0, 3);
+  const isWellbeing = course.category === "Wellbeing & Personal Development";
+  const mentor = isWellbeing
+    ? { name: MOUSUMI_DEB.name, portrait: MOUSUMI_DEB.portrait, credentials: MOUSUMI_DEB.headline }
+    : { name: FOUNDER.name, portrait: FOUNDER.portrait, credentials: FOUNDER.credentialsLine };
 
   return (
     <>
       {/* Course Hero */}
-      <section className="relative bg-navy-950 text-ivory-50 pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
-        <div className="absolute inset-0 editorial-grid opacity-35 pointer-events-none" />
+      <section className="relative bg-navy-950 text-ivory-50 pt-28 pb-16 lg:pt-36 lg:pb-20">
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <Link
             href="/courses"
@@ -119,10 +122,10 @@ export default async function CourseDetailPage({
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Detail Column */}
             <div className="lg:col-span-7 space-y-12">
-              {/* What You'll Learn */}
+              {/* Course Outline */}
               <div>
                 <h2 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-                  What You Will Learn
+                  Course Outline
                 </h2>
                 <ul className="mt-6 space-y-3.5">
                   {course.highlights.map((item) => (
@@ -169,7 +172,7 @@ export default async function CourseDetailPage({
               {/* Outcome Box */}
               <div className="rounded-2xl border border-ivory-300 bg-ivory-200/60 p-7">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
-                  Your Outcome
+                  Where it can lead
                 </p>
                 <p className="mt-2 font-display text-2xl font-semibold leading-snug text-navy-900">
                   {course.outcome}
@@ -179,7 +182,7 @@ export default async function CourseDetailPage({
               {/* Ideal For */}
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
-                  Ideal For
+                  Who can join
                 </h3>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   {course.idealFor.map((who) => (
@@ -197,8 +200,8 @@ export default async function CourseDetailPage({
               <div className="flex flex-col gap-5 rounded-2xl border border-ivory-300 bg-white p-6 sm:flex-row sm:items-center">
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-navy-900">
                   <Image
-                    src={FOUNDER.portrait}
-                    alt={FOUNDER.name}
+                    src={mentor.portrait}
+                    alt={mentor.name}
                     fill
                     sizes="96px"
                     className="object-cover object-top"
@@ -210,10 +213,10 @@ export default async function CourseDetailPage({
                     Guided By
                   </p>
                   <p className="mt-1 font-display text-2xl font-semibold text-navy-900">
-                    {FOUNDER.name}
+                    {mentor.name}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                    {FOUNDER.credentialsLine}
+                    {mentor.credentials}
                   </p>
                 </div>
               </div>
