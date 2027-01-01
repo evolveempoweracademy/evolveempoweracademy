@@ -186,17 +186,6 @@ export function Navbar() {
 
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-4">
-            <a
-              href={`tel:${SITE.phoneRaw}`}
-              className={`inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide transition-colors ${
-                overHero
-                  ? "text-ivory-100/90 hover:text-ivory-50"
-                  : "text-navy-900 hover:text-navy-900"
-              }`}
-            >
-              <Phone className="h-3.5 w-3.5" />
-              {SITE.phoneDisplay}
-            </a>
             <button
               type="button"
               onClick={() => openModal()}
