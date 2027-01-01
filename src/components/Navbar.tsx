@@ -16,6 +16,7 @@ const CATEGORY_ORDER: CourseCategory[] = [
 ];
 
 const NAV_LINKS = [
+  { href: "/career-readiness-centre", label: "Career Support" },
   { href: "/about", label: "About" },
   { href: "/testimonials", label: "Reviews" },
   { href: "/contact", label: "Contact" },
@@ -237,6 +238,7 @@ export function Navbar() {
                 {[
                   { href: "/", label: "Home" },
                   { href: "/courses", label: "All Programs" },
+                  { href: "/career-readiness-centre", label: "Career Support" },
                   { href: "/about", label: "About Dr. Nabanita Dey" },
                   { href: "/testimonials", label: "Google Reviews" },
                   { href: "/contact", label: "Contact" },

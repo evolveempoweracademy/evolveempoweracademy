@@ -64,6 +64,7 @@ export function Footer() {
               {[
                 { href: "/", label: "Home" },
                 { href: "/courses", label: "All Courses" },
+                { href: "/career-readiness-centre", label: "Career Support" },
                 { href: "/#flagship", label: "45-Day Flagship" },
                 { href: "/about", label: "About Dr. Dey" },
                 { href: "/testimonials", label: "Google Reviews" },

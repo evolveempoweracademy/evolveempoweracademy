@@ -2,7 +2,14 @@ import type { MetadataRoute } from "next";
 import { COURSES, SITE } from "@/data/site-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/courses", "/about", "/testimonials", "/contact"].map((route) => ({
+  const staticRoutes = [
+    "",
+    "/courses",
+    "/career-readiness-centre",
+    "/about",
+    "/testimonials",
+    "/contact",
+  ].map((route) => ({
     url: `${SITE.url}${route}`,
     lastModified: new Date("2027-01-01"),
     changeFrequency: "weekly" as const,
