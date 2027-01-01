@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 };
 
 const GALLERY = [
-  { src: "/images/classroom-aviation.jpg", caption: "Aviation Classroom Lecture" },
-  { src: "/images/aviation-cohort.jpg", caption: "Graduating Cabin Crew Cohort" },
+  { src: "/images/eea-classroom-lecture.jpg", caption: "Aviation Classroom Lecture" },
+  { src: "/images/eea-cohort-session.jpg", caption: "Graduating Cabin Crew Cohort" },
   { src: "/images/grooming-workshop.jpg", caption: "Hands-On Grooming Workshop" },
   { src: "/images/group-discussion.jpg", caption: "Live Group Discussion Lab" },
   { src: "/images/personality-cohort.jpg", caption: "Corporate & Personality Cohort" },
-  { src: "/images/cabin-safety-drill.jpg", caption: "Practical Safety & Response Drill" },
+  { src: "/images/eea-training-room.jpg", caption: "Practical Safety & Response Drill" },
 ];
 
 export default function TestimonialsPage() {
