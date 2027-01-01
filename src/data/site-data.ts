@@ -105,6 +105,29 @@ export const FOUNDER = {
   ],
 };
 
+export const TRAINER_EXPERIENCE_LOGOS = [
+  {
+    id: "air-india-express",
+    name: "Air India Express",
+    image: "/images/brands/air-india-express.png",
+  },
+  {
+    id: "alliance-air",
+    name: "Alliance Air",
+    image: "/images/brands/alliance-air.png",
+  },
+  {
+    id: "itc-hotels",
+    name: "ITC Hotels Limited",
+    image: "/images/brands/itc-hotels.png",
+  },
+  {
+    id: "yoga-alliance",
+    name: "Yoga Alliance",
+    image: "/images/brands/yoga-alliance.png",
+  },
+];
+
 export const CERTIFICATE_LOGOS = [
   {
     id: "yuva",

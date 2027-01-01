@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { ABOUT_CONTENT, FOUNDER, MOUSUMI_DEB, SITE } from "@/data/site-data";
+import {
+  ABOUT_CONTENT,
+  FOUNDER,
+  MOUSUMI_DEB,
+  SITE,
+  TRAINER_EXPERIENCE_LOGOS,
+} from "@/data/site-data";
 import { CertificatesGallery } from "@/components/CertificatesGallery";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 
@@ -186,8 +192,35 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Trainer Experience & Certifications */}
+      <section className="border-t border-ivory-300 bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <h2 className="mb-10 text-center font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
+            Trainer Experience &amp; Certifications
+          </h2>
+          <div className="grid grid-cols-2 gap-5 sm:gap-6 lg:grid-cols-4">
+            {TRAINER_EXPERIENCE_LOGOS.map((brand) => (
+              <div
+                key={brand.id}
+                className="flex h-28 items-center justify-center rounded-2xl border border-ivory-300 bg-white px-6 py-5 sm:h-32"
+              >
+                <div className="relative h-full w-full">
+                  <Image
+                    src={brand.image}
+                    alt={brand.name}
+                    fill
+                    sizes="(min-width: 1024px) 220px, 44vw"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Our Certificates (Logos) */}
-      <section className="border-t border-ivory-300 bg-white py-20 lg:py-24">
+      <section className="border-t border-ivory-300 bg-ivory-100 py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <h2 className="mb-12 text-center font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
             Our Certificates
