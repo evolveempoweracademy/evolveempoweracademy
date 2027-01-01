@@ -88,7 +88,7 @@ export const FOUNDER = {
   name: "Dr. Nabanita Dey",
   title: "Founder, Lead Aviation Trainer & Holistic Wellness Mentor",
   credentialsLine: "PhD in Yoga & Meditation · Air India Flying Star Awardee · Certified Hospitality & Soft Skills Consultant",
-  portrait: "/images/dr-nabanita-dey.jpg",
+  portrait: "/images/dr-nabanita-dey-real.jpg",
   portraitAlt: "/images/founder-portrait-alt.png",
   quote:
     "To achieve success in life, you need confidence — not just another long course. We believe in making you, rather than making money.",
