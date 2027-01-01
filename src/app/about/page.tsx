@@ -1,113 +1,197 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
-import { FOUNDER, SITE, WHY_CHOOSE_US } from "@/data/site-data";
+import { Check } from "lucide-react";
+import { ABOUT_CONTENT, FOUNDER, MOUSUMI_DEB, SITE } from "@/data/site-data";
 import { CertificatesGallery } from "@/components/CertificatesGallery";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 
 export const metadata: Metadata = {
-  title: "About Dr. Nabanita Dey",
-  description: `Meet ${FOUNDER.name}, founder of ${SITE.name} — former Air India Flying Star Awardee, PhD in Yoga & Meditation, and dedicated mentor to 10,000+ learners.`,
+  title: "About Us",
+  description: `About ${SITE.name} in Pune — meet Dr. Nabanita Dey and Mousumi Deb, our Four Intelligences approach, mindfulness-led training, vision, mission, and certifications.`,
 };
 
 export default function AboutPage() {
   return (
     <>
-      <section className="relative bg-navy-950 text-ivory-50 pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
-        <div className="absolute inset-0 editorial-grid opacity-35 pointer-events-none" />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <h1 className="font-display text-4xl font-semibold leading-[1.06] sm:text-5xl lg:text-6xl">
-                {FOUNDER.name}
-              </h1>
-              <p className="text-sm font-semibold text-ivory-200/80">{FOUNDER.credentialsLine}</p>
-              <blockquote className="border-l-2 border-white/40 pl-5 font-display italic text-2xl leading-snug text-ivory-50">
-                &ldquo;{FOUNDER.quote}&rdquo;
-              </blockquote>
-              <div className="pt-2">
-                <ConsultationTrigger label="Schedule a Session" variant="gold" />
+      {/* Hero */}
+      <section className="relative bg-navy-950 pb-20 pt-32 text-ivory-50 lg:pb-24 lg:pt-40">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-3xl">
+            <h1 className="font-display text-4xl font-semibold leading-[1.06] sm:text-5xl lg:text-6xl">
+              {ABOUT_CONTENT.heroTitle}
+            </h1>
+            <p className="mt-5 font-display text-2xl italic text-ivory-200 sm:text-3xl">
+              {ABOUT_CONTENT.headline}
+            </p>
+            <div className="mt-8">
+              <ConsultationTrigger label="Schedule a Session" variant="gold" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who We Are + Vision & Mission */}
+      <section className="bg-ivory-100 py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-3xl space-y-5 text-base leading-relaxed text-ink-secondary">
+            {ABOUT_CONTENT.intro.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 gap-8 border-t border-ivory-300 pt-12 md:grid-cols-2 lg:gap-14">
+            <div>
+              <h2 className="font-display text-3xl font-semibold text-navy-900">Our Vision</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+                {ABOUT_CONTENT.vision}
+              </p>
+            </div>
+            <div>
+              <h2 className="font-display text-3xl font-semibold text-navy-900">Our Mission</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+                {ABOUT_CONTENT.mission}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Four Intelligences */}
+      <section className="border-y border-ivory-300 bg-white py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl font-semibold leading-[1.08] text-navy-900 sm:text-5xl">
+              Four Intelligences. One Complete Development.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+              At the heart of our work are four connected intelligences. Every job role needs its
+              own blend of these qualities, and we help you build the right balance for the career
+              you want.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {ABOUT_CONTENT.intelligences.map((item) => (
+              <div key={item.code} className="border-t border-navy-900/20 pt-5">
+                <p className="font-display text-4xl font-semibold text-navy-900">{item.code}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">{item.text}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mindfulness at the Core */}
+      <section id="why-choose-us" className="bg-navy-900 py-20 text-ivory-50 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <h2 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
+                Mindfulness at the Core
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-ivory-200/80 sm:text-[15px]">
+                {ABOUT_CONTENT.mindfulnessText}
+              </p>
+              <p className="max-w-2xl text-sm leading-relaxed text-ivory-200/75 sm:text-[15px]">
+                {ABOUT_CONTENT.mindfulnessClosing}
+              </p>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] max-w-md lg:ml-auto overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+            <div className="lg:col-span-5 border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
+              <h3 className="font-display text-2xl font-semibold text-ivory-50">
+                Our learning is practical.
+              </h3>
+              <ul className="mt-5 space-y-3.5">
+                {ABOUT_CONTENT.practiceMethods.map((method) => (
+                  <li key={method} className="flex items-center gap-3 text-sm text-ivory-100/90">
+                    <Check className="h-4 w-4 shrink-0 text-ivory-200/70" />
+                    <span>{method}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trainers: Dr. Nabanita Dey & Mousumi Deb */}
+      <section className="bg-ivory-100 py-20 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <h2 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
+            Learn from Industry Experts
+          </h2>
+
+          <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-12">
+            {/* Dr. Nabanita Dey */}
+            <article className="flex flex-col rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8">
+              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-2xl bg-ivory-200">
                 <Image
-                  src={FOUNDER.portraitAlt}
+                  src={FOUNDER.portrait}
                   alt={FOUNDER.name}
                   fill
-                  priority
-                  sizes="(min-width: 1024px) 420px, 100vw"
+                  sizes="(min-width: 1024px) 540px, 100vw"
                   className="object-cover object-top"
                 />
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Biography */}
-      <section className="bg-ivory-100 py-20 lg:py-24">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8 space-y-6">
-          <h2 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-            Bridging Real-World Aviation Discipline with Holistic Well-Being
-          </h2>
-          <div className="space-y-5 text-base leading-relaxed text-ink-secondary">
-            {FOUNDER.bio.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 pt-6 sm:grid-cols-2">
-            {FOUNDER.highlights.map((h) => (
-              <div
-                key={h.label}
-                className="rounded-2xl border border-ivory-300 bg-white p-5"
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
-                  {h.label}
+              <div className="mt-7 space-y-4">
+                <div>
+                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+                    {FOUNDER.name}
+                  </h3>
+                  <p className="mt-1 text-sm italic text-ink-secondary">
+                    {ABOUT_CONTENT.drNabanitaRole}
+                  </p>
+                </div>
+                <p className="text-sm font-semibold text-navy-900">
+                  {ABOUT_CONTENT.drNabanitaCredentials}
                 </p>
-                <p className="mt-1.5 text-sm font-semibold text-navy-900">{h.value}</p>
+                <div className="space-y-3 text-sm leading-relaxed text-ink-secondary">
+                  {ABOUT_CONTENT.drNabanitaLiveBio.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
               </div>
-            ))}
+            </article>
+
+            {/* Mousumi Deb */}
+            <article className="flex flex-col rounded-3xl border border-ivory-300 bg-white p-6 sm:p-8">
+              <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-2xl bg-ivory-200">
+                <Image
+                  src={MOUSUMI_DEB.portrait}
+                  alt={MOUSUMI_DEB.name}
+                  fill
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="mt-7 space-y-4">
+                <div>
+                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+                    {MOUSUMI_DEB.name}
+                  </h3>
+                  <p className="mt-1 text-sm italic text-ink-secondary">{MOUSUMI_DEB.role}</p>
+                </div>
+                <p className="inline-block rounded-full bg-ivory-200 px-3.5 py-1.5 text-xs font-semibold text-navy-900">
+                  {MOUSUMI_DEB.tagline}
+                </p>
+                <p className="text-sm font-semibold text-navy-900">{MOUSUMI_DEB.headline}</p>
+                <div className="space-y-3 text-sm leading-relaxed text-ink-secondary">
+                  <p>{MOUSUMI_DEB.bio}</p>
+                  <p>{MOUSUMI_DEB.closing}</p>
+                  <p className="font-medium text-navy-900">{MOUSUMI_DEB.motto}</p>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Us */}
-      <section id="why-choose-us" className="bg-white border-y border-ivory-300 py-20 lg:py-24">
+      {/* Our Certificates (Logos) */}
+      <section className="border-t border-ivory-300 bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
-              Focused Mentorship That Respects Your Time
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {WHY_CHOOSE_US.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-ivory-300 bg-ivory-50 p-7"
-              >
-                <CheckCircle2 className="h-5 w-5 text-sage-600" />
-                <h3 className="mt-4 font-display text-2xl font-semibold text-navy-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Verified Certificates */}
-      <section className="bg-ivory-100 py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-10">
-            <h2 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-              Awards, Diplomas &amp; Accreditations
-            </h2>
-          </div>
+          <h2 className="mb-12 text-center font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
+            Our Certificates
+          </h2>
           <CertificatesGallery />
         </div>
       </section>

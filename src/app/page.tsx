@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
-import { FOUNDER, REVIEWS, SITE } from "@/data/site-data";
+import { FOUNDER, MOUSUMI_DEB, REVIEWS, SITE } from "@/data/site-data";
 import { HeroSection } from "@/components/HeroSection";
 import { FlagshipSection } from "@/components/FlagshipSection";
 import { CertificatesGallery } from "@/components/CertificatesGallery";
@@ -19,57 +19,78 @@ export default function HomePage() {
       {/* 2. Flagship 45-Day Program (Interactive Image Accordion) */}
       <FlagshipSection />
 
-      {/* 4. Founder + Verified Credentials */}
+      {/* 3. Trainers (Dr. Nabanita Dey & Mousumi Deb) + Our Certificates */}
       <section className="bg-ivory-100 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-5">
-              <div className="relative aspect-[4/4.8] max-w-md overflow-hidden rounded-3xl border border-ivory-300 bg-navy-900 shadow-[0_28px_60px_-28px_rgba(22,42,54,0.28)]">
-                <Image
-                  src={FOUNDER.portrait}
-                  alt={FOUNDER.name}
-                  fill
-                  sizes="(min-width: 1024px) 420px, 100vw"
-                  className="object-cover object-top"
-                />
-              </div>
+          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
+              Learn from Industry Experts
+            </h2>
+            <Link
+              href="/about"
+              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-900 hover:opacity-75"
+            >
+              About Academy
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-12">
+            <Reveal>
+              <article className="flex h-full flex-col">
+                <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-3xl border border-ivory-300 bg-ivory-200">
+                  <Image
+                    src={FOUNDER.portrait}
+                    alt={FOUNDER.name}
+                    fill
+                    sizes="(min-width: 1024px) 580px, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="mt-6 space-y-3">
+                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+                    {FOUNDER.name}
+                  </h3>
+                  <p className="text-sm italic text-ink-secondary">
+                    Lead Trainer · Aviation · Hospitality · Soft Skills · Leadership
+                  </p>
+                  <p className="text-sm font-semibold text-navy-900">
+                    PhD · MSc in Yoga · Yoga Alliance USA Certified, Child Psychology, Ayurvedic Nutrition
+                  </p>
+                  <p className="text-sm leading-relaxed text-ink-secondary">
+                    An Author, ex Air India Cabin Crew, Yoga Alliance USA Certified coach and Lead Trainer, with over 15 years of experience across aviation, hospitality and corporate training. Awarded by Air India.
+                  </p>
+                </div>
+              </article>
             </Reveal>
 
-            <Reveal delay={0.08} className="lg:col-span-7 space-y-6">
-              <h2 className="font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
-                {FOUNDER.name}
-              </h2>
-              <p className="text-sm font-medium text-sage-700">
-                Former Air India Flying Star Awardee · PhD in Yoga &amp; Meditation
-              </p>
-
-              <blockquote className="border-l-2 border-navy-900 pl-5 font-display italic text-2xl leading-snug text-navy-900">
-                &ldquo;{FOUNDER.quote}&rdquo;
-              </blockquote>
-
-              <p className="text-base leading-relaxed text-ink-secondary max-w-xl">
-                {FOUNDER.bio[0]}
-              </p>
-
-              <div className="pt-2">
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-ivory-50 transition-colors hover:bg-navy-800"
-                >
-                  Full Profile
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+            <Reveal delay={0.08}>
+              <article className="flex h-full flex-col">
+                <div className="relative aspect-[4/3.6] w-full overflow-hidden rounded-3xl border border-ivory-300 bg-ivory-200">
+                  <Image
+                    src={MOUSUMI_DEB.portrait}
+                    alt={MOUSUMI_DEB.name}
+                    fill
+                    sizes="(min-width: 1024px) 580px, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="mt-6 space-y-3">
+                  <h3 className="font-display text-3xl font-semibold text-navy-900">
+                    {MOUSUMI_DEB.name}
+                  </h3>
+                  <p className="text-sm italic text-ink-secondary">{MOUSUMI_DEB.role}</p>
+                  <p className="text-sm font-semibold text-navy-900">{MOUSUMI_DEB.headline}</p>
+                  <p className="text-sm leading-relaxed text-ink-secondary">{MOUSUMI_DEB.bio}</p>
+                </div>
+              </article>
             </Reveal>
           </div>
 
-          <div className="mt-20 pt-14 border-t border-ivory-300">
-            <div className="mb-8 flex items-end justify-between gap-4">
-              <h3 className="font-display text-3xl font-semibold text-navy-900">
-                Verified Credentials
-              </h3>
-              <span className="text-xs text-ink-muted hidden sm:inline">Click to enlarge</span>
-            </div>
+          <div className="mt-20 border-t border-ivory-300 pt-14">
+            <h3 className="mb-10 text-center font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
+              Our Certificates
+            </h3>
             <CertificatesGallery />
           </div>
         </div>

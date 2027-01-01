@@ -103,6 +103,76 @@ export const FOUNDER = {
   ],
 };
 
+export const CERTIFICATE_LOGOS = [
+  {
+    id: "yuva",
+    name: "Yoga University of the Americas (YUVA), Florida, USA",
+    image: "/images/certs/yuva-logo.png",
+  },
+  {
+    id: "padmakarma",
+    name: "Padmakarma",
+    image: "/images/certs/padmakarma-logo.png",
+  },
+  {
+    id: "yoga-emblem",
+    name: "Yoga & Holistic Wellness",
+    image: "/images/certs/yoga-emblem-logo.png",
+  },
+];
+
+export const MOUSUMI_DEB = {
+  name: "Mousumi Deb",
+  role: "Educator | Mentor | Guide",
+  tagline: "Empowering Minds · Building Resilience",
+  headline:
+    "MSc, M.Ed., NET and a Mental Wellbeing Coach with 10+ years of teaching experience.",
+  portrait: "/images/mousumi-deb.png",
+  bio: "With a background in Life Sciences and Education, she gives learners practical skills for the emotional, psychological and social challenges of modern life. Her approach combines education, mindfulness, self-awareness and everyday wellbeing strategies.",
+  closing:
+    "At EEA, we do not simply prepare people for jobs. We help them understand themselves, develop their potential and become the right person for the right role.",
+  motto: "Evolve with awareness. Empower your future. Learn · Grow · Thrive",
+};
+
+export const ABOUT_CONTENT = {
+  heroTitle: "About Evolve & Empower Academy",
+  headline: "More than an institute. We create potential.",
+  intro: [
+    "Evolve & Empower Academy (EEA) is a career and personality development academy in Pune. We prepare students, graduates, freshers and aspiring professionals for careers in aviation, hospitality and the corporate world.",
+    "Many capable young people complete their education with a qualification but without a clear direction. They may know their subject, yet freeze in an interview, hesitate to speak in a group or feel unsure about which career suits them. They rarely lack talent. What they need is guidance, practice and self-belief. EEA was created to provide all three.",
+  ],
+  vision:
+    "Our vision is to be a trusted centre for holistic development, where every learner evolves into a mindful, confident and capable individual, empowered to find the right opportunity and make a positive difference.",
+  mission:
+    "Our mission is to unlock each learner's potential through practical training, honest guidance and personal attention.",
+  intelligences: [
+    { code: "IQ", text: "IQ helps learners think smart and solve problems." },
+    { code: "EQ", text: "EQ helps them connect deeply and communicate with empathy." },
+    { code: "SQ", text: "SQ helps them lead with purpose and act with integrity." },
+    { code: "AQ", text: "AQ helps them adapt quickly and stay strong through change." },
+  ],
+  intelligencesClosing:
+    "Every job role needs its own blend of these qualities, so we develop them together and help each person build the right balance for the career they want.",
+  mindfulnessText:
+    "Mindfulness runs through every aspect of our training. It shapes how learners listen, speak, present themselves, work in teams and respond under pressure. This holistic approach develops the mind, emotions, values, professional presence and career skills as one.",
+  practiceMethods: [
+    "Role-plays",
+    "Industrial Training",
+    "Grooming Sessions",
+    "Group Discussions",
+    "Mock Interviews",
+  ],
+  mindfulnessClosing:
+    "Learners practise the situations they will face at work. Regular feedback helps them improve with confidence.",
+  drNabanitaCredentials:
+    "PhD · MSc in Yoga · Yoga Alliance USA Certified, Child Psychology, Ayurvedic Nutrition",
+  drNabanitaRole: "Lead Trainer · Aviation · Hospitality · Soft Skills · Leadership",
+  drNabanitaLiveBio: [
+    "An Author, ex Air India Cabin Crew, Yoga Alliance USA Certified coach and Lead Trainer, with over 15 years of experience across aviation, hospitality and corporate training and hands-on experience in Training and Development across India. Awarded by Air India.",
+    "She has designed curriculum, mentored trainees and prepared candidates for professional development. She also coaches executives in communication, conflict resolution and leadership. Her background in yoga brings emotional intelligence, stress management and mindfulness into every session.",
+  ],
+};
+
 export const CERTIFICATES: Certificate[] = [
   {
     id: "air-india",
