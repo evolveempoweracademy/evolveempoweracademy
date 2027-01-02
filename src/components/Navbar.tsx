@@ -6,13 +6,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowUpRight, Phone } from "lucide-react";
-import { COURSES, SITE, type CourseCategory } from "@/data/site-data";
+import { COURSES, SITE } from "@/data/site-data";
 import { useConsultation } from "./ConsultationContext";
-
-const CATEGORY_ORDER: CourseCategory[] = [
-  "Professional Excellence",
-  "Wellbeing & Personal Development",
-];
 
 const NAV_AFTER_COURSES = [
   { href: "/testimonials", label: "Gallery" },
@@ -141,35 +136,23 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.18, ease: "easeOut" }}
-                    className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4"
+                    className="absolute left-1/2 top-full w-[680px] -translate-x-1/2 pt-4"
                   >
                     <div className="rounded-2xl border border-ivory-300 bg-ivory-50 p-6 shadow-[0_24px_60px_-20px_rgba(14,51,40,0.28)]">
-                      <div className="grid grid-cols-2 gap-6">
-                        {CATEGORY_ORDER.map((category) => {
-                          const items = COURSES.filter((c) => c.category === category);
-                          return (
-                            <div key={category}>
-                              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-900">
-                                {category}
-                              </p>
-                              <ul className="space-y-1">
-                                {items.map((course) => (
-                                  <li key={course.slug}>
-                                    <Link
-                                      href={`/courses/${course.slug}`}
-                                      onClick={() => setProgramsOpen(false)}
-                                      className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-navy-900 transition-colors hover:bg-ivory-200/75"
-                                    >
-                                      <span className="font-medium">{course.title}</span>
-                                      <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy-900 group-hover:opacity-100" />
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          );
-                        })}
-                      </div>
+                      <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                        {COURSES.map((course) => (
+                          <li key={course.slug}>
+                            <Link
+                              href={`/courses/${course.slug}`}
+                              onClick={() => setProgramsOpen(false)}
+                              className="group flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-navy-900 transition-colors hover:bg-ivory-200/75"
+                            >
+                              <span className="font-medium">{course.title}</span>
+                              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ink-muted opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy-900 group-hover:opacity-100" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </motion.div>
                 )}
