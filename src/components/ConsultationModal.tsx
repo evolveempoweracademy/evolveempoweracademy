@@ -14,6 +14,7 @@ export function ConsultationModal() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState(SITE.whatsappUrl);
@@ -47,7 +48,7 @@ export function ConsultationModal() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, program: selectedCourse, message, attribution: captureLeadAttribution() }),
+        body: JSON.stringify({ name, phone, email, program: selectedCourse, message, website, attribution: captureLeadAttribution() }),
       });
       const data = await res.json();
       setWhatsappUrl(data.whatsappUrl || fallbackWaUrl);
@@ -62,6 +63,7 @@ export function ConsultationModal() {
       setPhone("");
       setEmail("");
       setMessage("");
+      setWebsite("");
     } catch {
       setWhatsappUrl(fallbackWaUrl);
       setStatus("error");
@@ -140,6 +142,18 @@ export function ConsultationModal() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0">
+                    <label htmlFor="modal-website">Website</label>
+                    <input
+                      id="modal-website"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-navy-900">

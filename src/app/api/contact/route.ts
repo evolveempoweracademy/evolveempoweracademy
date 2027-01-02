@@ -21,6 +21,7 @@ const contactSchema = z.object({
     .or(z.literal("")),
   program: z.string().trim().max(150).optional(),
   message: z.string().trim().max(1500).optional(),
+  website: z.string().max(300).optional(),
   attribution: z.object({
     utm_source: z.string().max(300).optional(), utm_medium: z.string().max(300).optional(),
     utm_campaign: z.string().max(300).optional(), utm_content: z.string().max(300).optional(),
@@ -97,6 +98,19 @@ export async function POST(req: Request) {
     if (!parsed.success) {
       const firstIssue = parsed.error.issues[0]?.message ?? "Invalid submission.";
       return NextResponse.json({ error: firstIssue }, { status: 400 });
+    }
+
+    if (parsed.data.website?.trim()) {
+      return NextResponse.json(
+        {
+          ok: true,
+          emailSent: false,
+          leadSaved: false,
+          whatsappUrl: SITE.whatsappUrl,
+          message: "Thank you for reaching out.",
+        },
+        { status: 200 }
+      );
     }
 
     const inquiry = {
