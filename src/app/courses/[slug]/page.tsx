@@ -31,8 +31,8 @@ const SPOTLIGHT_MEDIA: Record<string, { lead: string; leadAlt: string; join: str
   "aviation-professional-excellence": {
     lead: "/images/airport-crew.png",
     leadAlt: "Airline cabin crew walking together inside an airport terminal",
-    join: "/images/aviation-cohort.jpg",
-    joinAlt: "Aspiring aviation students in a training session",
+    join: "/images/eea-cohort-session.jpg",
+    joinAlt: "Evolve & Empower Academy students in a classroom training session",
   },
   "hospitality-professional-excellence": {
     lead: "/images/grooming-workshop.jpg",

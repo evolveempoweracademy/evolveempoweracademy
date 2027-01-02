@@ -326,14 +326,14 @@ export function OrbitHero({
     subtitle: "Real learners across\nViman Nagar & Hadapsar.",
     variant: "avatars",
     avatars: [
-      "/images/aviation-cohort.jpg",
+      "/images/eea-cohort-session.jpg",
       "/images/personality-cohort.jpg",
       "/images/group-discussion.jpg",
     ],
   },
   trustedText = "Viman Nagar & Hadapsar\nPune, Maharashtra",
   trustedAvatars = [
-    "/images/aviation-cohort.jpg",
+    "/images/eea-cohort-session.jpg",
     "/images/personality-cohort.jpg",
     "/images/grooming-workshop.jpg",
     "/images/group-discussion.jpg",
