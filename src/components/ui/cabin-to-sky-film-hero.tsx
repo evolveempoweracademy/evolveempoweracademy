@@ -522,7 +522,7 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
 
         <div className="air-copy">
           <div className="air-beat air-cold" data-beat="cold">
-            <h1 className="air-head air-head--cold">
+            <h1 className="air-head air-head--wrap">
               <span data-l>
                 <Split text="Your potential" />
               </span>
@@ -530,21 +530,23 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
                 <Split text="is limitless." />
               </span>
               <span data-l>
-                <Split text="*Your* *future* *starts* *here.*" />
+                <Split text="Your future starts here." />
               </span>
             </h1>
           </div>
 
           <div className="air-beat air-inside" data-beat="inside">
-            <p className="air-inside-lead" data-l data-delay="0">
-              <span className="air-w" data-w>
-                Your journey to confidence, excellence and career success starts here.
+            <h2 className="air-head air-head--wrap air-head--shadow">
+              <span data-l data-delay="0">
+                <span className="air-w" data-w>
+                  Your journey to confidence, excellence and career success starts here.
+                </span>
               </span>
-            </p>
+            </h2>
           </div>
 
           <div className="air-beat air-distance" data-beat="distance">
-            <h2 className="air-head air-head--big">
+            <h2 className="air-head">
               <span data-l data-rise>
                 Careers
               </span>
@@ -558,7 +560,7 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
           </div>
 
           <div className="air-beat air-final" data-beat="final">
-            <h2 className="air-head air-head--final">
+            <h2 className="air-head air-head--wrap air-head--shadow">
               <span data-l data-delay="0">
                 <Split text="Find the right course," />
               </span>
@@ -569,7 +571,7 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
                 <Split text="and take the next step" />
               </span>
               <span data-l data-delay="3">
-                <Split text="*with* *EEA.*" />
+                <Split text="with EEA." />
               </span>
             </h2>
             <p className="air-note" data-l data-delay="4">
@@ -624,10 +626,10 @@ function CharterStill({ onBookClick }: CabinToSkyFilmHeroProps) {
         />
         <div className="air-copy">
           <div className="air-beat air-cold">
-            <h1 className="air-head air-head--cold">
+            <h1 className="air-head air-head--wrap">
               <span>Your potential</span>
               <span>is limitless.</span>
-              <span className="accent">Your future starts here.</span>
+              <span>Your future starts here.</span>
             </h1>
           </div>
         </div>
@@ -641,11 +643,11 @@ function CharterStill({ onBookClick }: CabinToSkyFilmHeroProps) {
         />
         <div className="air-copy">
           <div className="air-beat air-final">
-            <h2 className="air-head air-head--final">
+            <h2 className="air-head air-head--wrap air-head--shadow">
               <span>Find the right course,</span>
               <span>discover your strengths</span>
               <span>and take the next step</span>
-              <span className="accent">with EEA.</span>
+              <span>with EEA.</span>
             </h2>
             <p className="air-note">Evolve &amp; Empower Academy · Pune</p>
             {onBookClick && (
@@ -833,9 +835,11 @@ const CSS = `
 
 .ctsf .air-head {
   margin: 0;
+  font-size: min(calc(var(--fw) * 0.044), 7.6svh);
   font-weight: 500;
   line-height: 1.0;
   letter-spacing: -0.04em;
+  color: var(--air-type);
   white-space: nowrap;
   text-shadow: var(--air-lift);
 }
@@ -844,20 +848,12 @@ const CSS = `
   display: block;
 }
 
-.ctsf .air-head--cold {
-  font-size: min(calc(var(--fw) * 0.033), 5.6svh);
-}
-
-.ctsf .air-head--big {
-  font-size: min(calc(var(--fw) * 0.044), 7.6svh);
-}
-
-.ctsf .air-head--final {
-  max-width: min(24ch, calc(100vw - 44px));
-  font-size: min(calc(var(--fw) * 0.032), 5.2svh);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+.ctsf .air-head--wrap {
+  max-width: min(22ch, calc(100vw - 44px));
   white-space: normal;
+}
+
+.ctsf .air-head--shadow {
   text-shadow: var(--air-shadow);
 }
 
@@ -871,17 +867,6 @@ const CSS = `
 }
 
 .ctsf .air-final .air-note {
-  text-shadow: var(--air-shadow);
-}
-
-.ctsf .air-inside-lead {
-  margin: 0;
-  max-width: min(22ch, calc(100vw - 44px));
-  font-size: clamp(30px, 3.6vw, 52px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--air-type);
   text-shadow: var(--air-shadow);
 }
 
@@ -944,22 +929,12 @@ const CSS = `
     height: calc(300svh + var(--outro));
   }
 
-  .ctsf .air-head--cold {
-    font-size: clamp(28px, 7.8vw, 40px);
+  .ctsf .air-head {
+    font-size: clamp(32px, 8.8vw, 44px);
   }
 
-  .ctsf .air-head--big {
-    font-size: clamp(34px, 9.8vw, 48px);
-  }
-
-  .ctsf .air-head--final {
+  .ctsf .air-head--wrap {
     max-width: calc(100vw - 44px);
-    font-size: clamp(24px, 6.8vw, 34px);
-  }
-
-  .ctsf .air-inside-lead {
-    max-width: calc(100vw - 44px);
-    font-size: clamp(26px, 7vw, 36px);
   }
 
   .ctsf .air-cold,
