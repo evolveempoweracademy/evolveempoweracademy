@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/StructuredData";
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Brain, Check, Compass, HeartHandshake, Zap } from "lucide-react";
 import {
   ABOUT_CONTENT,
   FOUNDER,
@@ -17,6 +17,13 @@ export const metadata: Metadata = pageMetadata({
   description: "Meet Dr. Nabanita Dey and Mousumi Deb. Learn about our trainers, qualifications and approach to career and personality development in Pune.",
   path: "/about",
 });
+
+const INTELLIGENCE_ICONS: Record<string, typeof Brain> = {
+  IQ: Brain,
+  EQ: HeartHandshake,
+  SQ: Compass,
+  AQ: Zap,
+};
 
 export default function AboutPage() {
   return (
@@ -65,27 +72,56 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Four Intelligences */}
-      <section className="border-y border-ivory-300 bg-white py-20 lg:py-24">
+      {/* Four Intelligences Spotlight */}
+      <section className="border-y border-ivory-300 bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-2xl">
+          <div className="mx-auto max-w-3xl text-center">
             <h2 className="font-display text-4xl font-semibold leading-[1.08] text-navy-900 sm:text-5xl">
               Four Intelligences. One Complete Development.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-ink-secondary sm:text-base">
               At the heart of our work are four connected intelligences. Every job role needs its
               own blend of these qualities, and we help you build the right balance for the career
               you want.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {ABOUT_CONTENT.intelligences.map((item) => (
-              <div key={item.code} className="border-t border-navy-900/20 pt-5">
-                <p className="font-display text-4xl font-semibold text-navy-900">{item.code}</p>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">{item.text}</p>
-              </div>
-            ))}
+          <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {ABOUT_CONTENT.intelligences.map((item, idx) => {
+              const Icon = INTELLIGENCE_ICONS[item.code] ?? Brain;
+              return (
+                <article
+                  key={item.code}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-ivory-300 border-t-4 border-t-navy-900 bg-ivory-50 p-7 shadow-[0_20px_50px_-28px_rgba(18,63,50,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-navy-900 hover:bg-navy-900 hover:shadow-[0_28px_60px_-24px_rgba(18,63,50,0.4)] sm:p-8"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-5 -right-2 select-none font-display text-[7.5rem] font-semibold leading-none text-navy-900/[0.045] transition-colors duration-300 group-hover:text-white/[0.06]"
+                  >
+                    {item.code}
+                  </span>
+
+                  <div className="relative flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-ivory-50 transition-colors duration-300 group-hover:bg-ivory-50 group-hover:text-navy-900">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="text-xs font-semibold tracking-[0.2em] text-ink-muted transition-colors duration-300 group-hover:text-ivory-200/70">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  <div className="relative mt-8">
+                    <p className="font-display text-6xl font-semibold leading-none tracking-tight text-navy-900 transition-colors duration-300 group-hover:text-ivory-50 sm:text-7xl">
+                      {item.code}
+                    </p>
+                    <div className="my-6 h-px w-full bg-navy-900/15 transition-colors duration-300 group-hover:bg-white/20" />
+                    <p className="text-[15px] leading-relaxed text-ink-secondary transition-colors duration-300 group-hover:text-ivory-100/90">
+                      {item.text}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
