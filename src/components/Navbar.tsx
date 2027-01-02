@@ -14,11 +14,10 @@ const CATEGORY_ORDER: CourseCategory[] = [
   "Wellbeing & Personal Development",
 ];
 
-const NAV_LINKS = [
-  { href: "/career-readiness-centre", label: "Career Support" },
-  { href: "/about", label: "About" },
-  { href: "/testimonials", label: "Reviews" },
-  { href: "/contact", label: "Contact" },
+const NAV_AFTER_COURSES = [
+  { href: "/testimonials", label: "Gallery" },
+  { href: "/career-readiness-centre", label: "Career Support & Placement" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export function Navbar() {
@@ -76,10 +75,10 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             <Link
               href="/"
-              className={`text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap text-sm font-medium transition-colors ${
                 pathname === "/"
                   ? overHero
                     ? "text-ivory-50"
@@ -92,7 +91,22 @@ export function Navbar() {
               Home
             </Link>
 
-            {/* Programs Mega Dropdown */}
+            <Link
+              href="/about"
+              className={`whitespace-nowrap text-sm font-medium transition-colors ${
+                pathname === "/about"
+                  ? overHero
+                    ? "text-ivory-50"
+                    : "text-navy-900"
+                  : overHero
+                  ? "text-ivory-100/90 hover:text-white"
+                  : "text-ink-secondary hover:text-navy-900"
+              }`}
+            >
+              About Us
+            </Link>
+
+            {/* Our Courses Mega Dropdown */}
             <div
               ref={dropdownRef}
               className="relative"
@@ -102,7 +116,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setProgramsOpen((v) => !v)}
-                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium transition-colors cursor-pointer ${
                   pathname.startsWith("/courses")
                     ? overHero
                       ? "text-ivory-50"
@@ -112,7 +126,7 @@ export function Navbar() {
                     : "text-ink-secondary hover:text-navy-900"
                 }`}
               >
-                Programs
+                Our Courses
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
                     programsOpen ? "rotate-180" : ""
@@ -162,13 +176,13 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
-            {NAV_LINKS.map((link) => {
+            {NAV_AFTER_COURSES.map((link) => {
               const active = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors ${
+                  className={`whitespace-nowrap text-sm font-medium transition-colors ${
                     active
                       ? overHero
                         ? "text-ivory-50"
@@ -236,11 +250,11 @@ export function Navbar() {
               <div className="space-y-1 border-b border-ivory-300 pb-5">
                 {[
                   { href: "/", label: "Home" },
-                  { href: "/courses", label: "All Programs" },
-                  { href: "/career-readiness-centre", label: "Career Support" },
-                  { href: "/about", label: "About Dr. Nabanita Dey" },
-                  { href: "/testimonials", label: "Google Reviews" },
-                  { href: "/contact", label: "Contact" },
+                  { href: "/about", label: "About Us" },
+                  { href: "/courses", label: "Our Courses" },
+                  { href: "/testimonials", label: "Gallery" },
+                  { href: "/career-readiness-centre", label: "Career Support & Placement" },
+                  { href: "/contact", label: "Contact Us" },
                 ].map((item) => (
                   <Link
                     key={item.href}
