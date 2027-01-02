@@ -4,26 +4,40 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:crm": "vitest run",
+    "crm:generate": "prisma generate",
+    "crm:create-staff": "node --env-file=.env.local scripts/create-crm-staff.mjs"
   },
   "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.9.0",
     "framer-motion": "^15.1.0",
+    "libphonenumber-js": "^1.13.10",
     "lucide-react": "^1.98.0",
     "next": "16.5.3",
+    "next-auth": "^5.0.0-beta.30",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hot-toast": "^2.6.0",
+    "resend": "^6.18.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "prisma": "^5.22.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.22.3",
+    "typescript": "^5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

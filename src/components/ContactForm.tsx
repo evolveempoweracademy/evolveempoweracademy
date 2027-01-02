@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { CheckCircle2, Loader2, ArrowUpRight } from "lucide-react";
 import { COURSES, SITE } from "@/data/site-data";
+import { captureLeadAttribution } from "@/lib/lead-attribution";
 import { buildInquiryWhatsappUrl } from "@/lib/inquiry";
 
 interface ContactFormProps {
@@ -33,7 +34,7 @@ export function ContactForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, program, message }),
+        body: JSON.stringify({ name, phone, email, program, message, attribution: captureLeadAttribution() }),
       });
       const data = await res.json();
       setWhatsappUrl(data.whatsappUrl || fallbackWaUrl);
@@ -42,7 +43,7 @@ export function ContactForm({
         setErrorMsg(data.error || "Please check your details and try again.");
         return;
       }
-      setEmailSent(Boolean(data.emailSent));
+      setEmailSent(Boolean(data.emailSent || data.leadSaved));
       setStatus("success");
       setName("");
       setPhone("");
@@ -65,8 +66,7 @@ export function ContactForm({
         <p className="text-sm text-ink-secondary max-w-md mx-auto">
           {emailSent ? (
             <>
-              We&apos;ve emailed your consultation request for <strong>{program}</strong> to our
-              team. You can also send it on WhatsApp below for a faster reply.
+              We&apos;ve received your consultation request for <strong>{program}</strong>. Our team will follow up. You can also message us on WhatsApp below.
             </>
           ) : (
             <>

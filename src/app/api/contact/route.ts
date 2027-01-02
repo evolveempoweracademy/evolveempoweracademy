@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { attributionSource } from "@/lib/lead-attribution";
+import { ingestInboundLead } from "@/lib/crm/inbound-leads";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { SITE } from "@/data/site-data";
 import { buildInquiryWhatsappUrl } from "@/lib/inquiry";
 
@@ -18,6 +21,13 @@ const contactSchema = z.object({
     .or(z.literal("")),
   program: z.string().trim().max(150).optional(),
   message: z.string().trim().max(1500).optional(),
+  attribution: z.object({
+    utm_source: z.string().max(300).optional(), utm_medium: z.string().max(300).optional(),
+    utm_campaign: z.string().max(300).optional(), utm_content: z.string().max(300).optional(),
+    utm_term: z.string().max(300).optional(), gclid: z.string().max(300).optional(),
+    gbraid: z.string().max(300).optional(), wbraid: z.string().max(300).optional(),
+    fbclid: z.string().max(300).optional(), landingPage: z.string().max(500).optional(),
+  }).optional(),
 });
 
 function escapeHtml(value: string): string {
@@ -77,6 +87,10 @@ function buildEmailContent(inquiry: {
 
 export async function POST(req: Request) {
   try {
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    if (!checkRateLimit(`contact:${ip}`, 10, 10 * 60 * 1000).allowed) {
+      return NextResponse.json({ error: "Too many enquiries. Please wait a few minutes or contact us on WhatsApp." }, { status: 429 });
+    }
     const body = await req.json();
     const parsed = contactSchema.safeParse(body);
 
@@ -91,6 +105,26 @@ export async function POST(req: Request) {
     };
 
     const whatsappUrl = buildInquiryWhatsappUrl(inquiry);
+    let leadSaved = false;
+    if (process.env.CRM_DATABASE_URL) {
+      try {
+        const attribution = parsed.data.attribution || {};
+        await ingestInboundLead({
+          name: inquiry.name, phone: inquiry.phone, email: inquiry.email,
+          productCategory: inquiry.program,
+          requirements: [inquiry.program, inquiry.message].filter(Boolean).join("\n"),
+          source: attributionSource(attribution),
+          sourceDetail: attribution.utm_campaign || "Website consultation form",
+          activityType: "NOTE",
+          activityNote: `Website enquiry: ${inquiry.program || "General Consultation"}${inquiry.message ? `\n${inquiry.message}` : ""}`,
+          metadata: { channel: "website", program: inquiry.program || null, attribution },
+        });
+        leadSaved = true;
+      } catch {
+        console.error("[contact-inquiry] CRM persistence failed.");
+        return NextResponse.json({ error: "We could not save your enquiry. Please retry or send it via WhatsApp.", whatsappUrl }, { status: 503 });
+      }
+    }
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
 
     if (resendApiKey) {
@@ -119,11 +153,14 @@ export async function POST(req: Request) {
           text,
           html,
         }),
-      });
+      }).catch(() => null);
 
-      if (!resendRes.ok) {
-        const detail = await resendRes.text().catch(() => "");
-        console.error("[contact-inquiry] Resend error:", resendRes.status, detail);
+      if (!resendRes?.ok && leadSaved) {
+        return NextResponse.json({ ok: true, leadSaved: true, emailSent: false, whatsappUrl });
+      }
+      if (!resendRes?.ok) {
+        const detail = resendRes ? await resendRes.text().catch(() => "") : "Network error";
+        console.error("[contact-inquiry] Resend error:", resendRes?.status, detail);
         return NextResponse.json(
           {
             error: "Could not deliver email right now. Please send your enquiry via WhatsApp below.",
@@ -138,6 +175,7 @@ export async function POST(req: Request) {
         {
           ok: true,
           emailSent: true,
+          leadSaved,
           whatsappUrl,
           message: "Thank you for reaching out. Your enquiry has been emailed to our counselling team.",
         },
@@ -145,17 +183,15 @@ export async function POST(req: Request) {
       );
     }
 
-    console.warn(
-      "[contact-inquiry] RESEND_API_KEY is not configured; email was not sent.",
-      JSON.stringify(inquiry)
-    );
+    if (!leadSaved) console.warn("[contact-inquiry] Delivery not configured; offering WhatsApp handoff.");
 
     return NextResponse.json(
       {
         ok: true,
         emailSent: false,
+        leadSaved,
         whatsappUrl,
-        message: "Please tap Open WhatsApp below to send your pre-filled enquiry directly to our team.",
+        message: leadSaved ? "Your enquiry has been received by our counselling team." : "Please tap Open WhatsApp below to send your pre-filled enquiry directly to our team.",
       },
       { status: 200 }
     );

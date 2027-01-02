@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2, ArrowUpRight, Loader2 } from "lucide-react";
 import { useConsultation } from "./ConsultationContext";
 import { COURSES, SITE } from "@/data/site-data";
+import { captureLeadAttribution } from "@/lib/lead-attribution";
 import { buildInquiryWhatsappUrl } from "@/lib/inquiry";
 
 export function ConsultationModal() {
@@ -46,7 +47,7 @@ export function ConsultationModal() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, program: selectedCourse, message }),
+        body: JSON.stringify({ name, phone, email, program: selectedCourse, message, attribution: captureLeadAttribution() }),
       });
       const data = await res.json();
       setWhatsappUrl(data.whatsappUrl || fallbackWaUrl);
@@ -55,7 +56,7 @@ export function ConsultationModal() {
         setErrorMsg(data.error || "Please double-check your details and try again.");
         return;
       }
-      setEmailSent(Boolean(data.emailSent));
+      setEmailSent(Boolean(data.emailSent || data.leadSaved));
       setStatus("success");
       setName("");
       setPhone("");
@@ -112,7 +113,7 @@ export function ConsultationModal() {
                   </h3>
                   <p className="text-sm leading-relaxed text-ink-secondary">
                     {emailSent
-                      ? "Your enquiry has been emailed to our counselling team. You can also send it directly on WhatsApp below for a faster reply."
+                      ? "Your enquiry has been received by our counselling team. You can also send it directly on WhatsApp below for a faster reply."
                       : "Tap below to send your pre-filled enquiry directly to our counsellor on WhatsApp."}
                   </p>
                   <div className="pt-2 flex flex-col gap-2.5 sm:flex-row sm:justify-center">

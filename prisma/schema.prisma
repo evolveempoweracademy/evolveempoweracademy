@@ -1,0 +1,374 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("CRM_DATABASE_URL")
+  directUrl = env("CRM_DIRECT_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          Role      @default(USER)
+  phone         String?
+  phoneVerified DateTime?
+  firebaseUid   String?   @unique
+  companyName   String?
+  gstNumber     String?
+  isB2BApproved Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  employee      Employee?
+  convertedFromLead Lead?
+}
+
+model Employee {
+  id              String                      @id @default(cuid())
+  employeeCode    String                      @unique
+  name            String
+  email           String                      @unique
+  phone           String?
+  roleTitle       String
+  isActive        Boolean                     @default(true)
+  userId          String?                     @unique
+  user            User?                       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt       DateTime                    @default(now())
+  updatedAt       DateTime                    @updatedAt
+
+  // CRM: nullable, zero historical impact. "SALES" grants /crm access for non-admin employees.
+  department      String?
+
+  assignedLeads    Lead[]         @relation("AssignedLeads")
+  createdLeads     Lead[]         @relation("CreatedLeads")
+  leadActivities   LeadActivity[]
+  assignedLeadTasks LeadTask[]    @relation("AssignedLeadTasks")
+  createdLeadTasks  LeadTask[]    @relation("CreatedLeadTasks")
+  emailCampaigns    EmailCampaign[]
+  whatsappBroadcasts WhatsAppBroadcast[]
+
+  @@index([email])
+  @@index([employeeCode])
+}
+
+model Lead {
+  id               String      @id @default(cuid())
+  name             String
+  email            String?
+  phone            String?
+  companyName      String?
+  source           LeadSource  @default(OTHER)
+  sourceDetail     String?     // campaign / ad set / sheet name, etc.
+  externalLeadId   String?     // Meta/Google lead id, for webhook idempotency
+  status           LeadStage   @default(NEW_LEAD)
+  score            Int         @default(0) // 0-10 lead quality score (drives Hot/Warm/Cold)
+  isFavourite      Boolean     @default(false)
+  inPipeline       Boolean     @default(false) // manually marked as an active deal being chased, independent of stage
+  requirements     String?     @db.Text
+  quantity         Int?
+  city             String?
+  notes            String?     @db.Text
+
+  productCategory  String?
+  expectedValue    Float?      // potential order value in INR
+  lostReason       String?     // optional note, typically used when status becomes NOT_INTERESTED
+
+  assignedToId     String?
+  assignedTo       Employee?   @relation("AssignedLeads", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdById      String?
+  createdBy        Employee?   @relation("CreatedLeads", fields: [createdById], references: [id], onDelete: SetNull)
+
+  convertedUserId  String?     @unique
+  convertedUser    User?       @relation(fields: [convertedUserId], references: [id], onDelete: SetNull)
+  convertedAt      DateTime?
+
+  lastContactedAt  DateTime?
+  nextFollowUpAt   DateTime?
+  metadata         Json?
+
+  // WhatsApp has no platform-level unsubscribe list (unlike Resend's email
+  // Contacts) — this is the CRM's own consent flag, set manually by a rep,
+  // and excluded from every WhatsApp broadcast audience.
+  whatsappOptOut   Boolean     @default(false)
+
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  activities       LeadActivity[]
+  tasks            LeadTask[]
+  tags             LeadTagAssignment[]
+  whatsappBroadcastRecipients WhatsAppBroadcastRecipient[]
+
+  @@index([status])
+  @@index([assignedToId])
+  @@index([source])
+  @@index([createdAt])
+  @@index([nextFollowUpAt])
+  @@index([inPipeline])
+  @@unique([source, externalLeadId])
+  @@index([createdById])
+  @@index([email])
+  @@index([phone])
+}
+
+model LeadActivity {
+  id           String            @id @default(cuid())
+  leadId       String
+  lead         Lead              @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type         LeadActivityType
+  note         String?           @db.Text
+  employeeId   String?
+  employee     Employee?         @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  employeeName String?
+  metadata     Json?
+  createdAt    DateTime          @default(now())
+
+  @@index([leadId])
+  @@index([createdAt])
+  @@index([employeeId, type])
+}
+
+model LeadTask {
+  id              String           @id @default(cuid())
+  leadId          String
+  lead            Lead             @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type            LeadTaskType     @default(CUSTOM)
+  title           String
+  description     String?          @db.Text
+  dueAt           DateTime
+  priority        LeadTaskPriority @default(NORMAL)
+  status          LeadTaskStatus   @default(PENDING)
+  assignedToId    String?
+  assignedTo      Employee?        @relation("AssignedLeadTasks", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdById     String?
+  createdBy       Employee?        @relation("CreatedLeadTasks", fields: [createdById], references: [id], onDelete: SetNull)
+  completionNotes String?
+  completedAt     DateTime?
+  attachments     String[]             @default([])
+  attachmentFiles LeadTaskAttachment[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  @@index([leadId])
+  @@index([assignedToId])
+  @@index([status])
+  @@index([dueAt])
+  @@index([createdById])
+}
+
+model LeadTaskAttachment {
+  id           String   @id @default(cuid())
+  taskId       String
+  task         LeadTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  fileName     String
+  mimeType     String
+  sizeBytes    Int
+  storageUrl   String?
+  data         Bytes?
+  uploadedById String?
+  createdAt    DateTime @default(now())
+
+  @@index([taskId])
+}
+
+model LeadTag {
+  id          String              @id @default(cuid())
+  name        String              @unique
+  color       String?
+  createdAt   DateTime            @default(now())
+  assignments LeadTagAssignment[]
+}
+
+model LeadTagAssignment {
+  id        String   @id @default(cuid())
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  tagId     String
+  tag       LeadTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([leadId, tagId])
+  @@index([tagId])
+}
+
+model OpsNotification {
+  id          String   @id @default(cuid())
+  orderId     String?
+  orderNumber Int?
+  type        String
+  title       String
+  message     String
+  actorName   String
+  readBy      String[] @default([])
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model EmailCampaign {
+  id                String              @id @default(cuid())
+  name              String
+  subject           String
+  bodyHtml          String              @db.Text
+  audienceFilter    Json
+  recipientCount    Int                 @default(0)
+  resendSegmentId   String?
+  resendBroadcastId String?
+  status            EmailCampaignStatus @default(DRAFT)
+  errorMessage      String?
+  createdById       String?
+  createdBy         Employee?           @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  sentAt            DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([createdById])
+}
+
+model WhatsAppBroadcast {
+  id               String                  @id @default(cuid())
+  name             String
+  templateName     String
+  templateLanguage String
+  templateCategory String?
+  variables        Json? // ordered string[] for {{1}},{{2}}... — a literal value, or "{{lead_name}}" for per-recipient substitution
+  audienceFilter   Json
+  recipientCount   Int                     @default(0)
+  status           WhatsAppBroadcastStatus @default(SENDING)
+  errorMessage     String?
+  createdById      String?
+  createdBy        Employee?               @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  sentAt           DateTime?
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+
+  recipients       WhatsAppBroadcastRecipient[]
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([createdById])
+}
+
+model WhatsAppBroadcastRecipient {
+  id           String                  @id @default(cuid())
+  broadcastId  String
+  broadcast    WhatsAppBroadcast       @relation(fields: [broadcastId], references: [id], onDelete: Cascade)
+  leadId       String?
+  lead         Lead?                   @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  name         String
+  phone        String // E.164, e.g. +919822000004
+  status       WhatsAppRecipientStatus @default(PENDING)
+  waMessageId  String? // Meta's wamid, used to correlate delivery-status webhooks
+  errorMessage String?
+  sentAt       DateTime?
+  deliveredAt  DateTime?
+  readAt       DateTime?
+  failedAt     DateTime?
+  createdAt    DateTime                @default(now())
+
+  @@index([broadcastId])
+  @@index([status])
+  @@index([waMessageId])
+  @@index([leadId])
+}
+
+enum Role {
+  USER
+  ADMIN
+  SUPER_ADMIN
+  EMPLOYEE
+}
+
+enum LeadSource {
+  META_ADS
+  GOOGLE_ADS
+  WEBSITE
+  REFERRAL
+  OLD_CUSTOMER_DATA
+  WALK_IN
+  PHONE_INQUIRY
+  WHATSAPP
+  INSTAGRAM
+  OTHER
+}
+
+enum LeadStage {
+  NEW_LEAD
+  DNP
+  INTERESTED
+  NOT_INTERESTED
+  JUNK // wrong / fake / unreachable number: terminal, but not a lost deal
+  CONVERTED
+  CLOSED
+}
+
+enum LeadActivityType {
+  NOTE
+  CALL
+  EMAIL
+  WHATSAPP
+  MEETING
+  STATUS_CHANGE
+  ASSIGNED
+  FOLLOW_UP
+  IMPORTED
+  CONVERTED
+}
+
+enum LeadTaskType {
+  FOLLOW_UP_CALL
+  SEND_QUOTATION
+  SEND_WHATSAPP
+  SEND_EMAIL
+  SCHEDULE_MEETING
+  REQUIREMENT_COLLECTION
+  PRICE_NEGOTIATION
+  SAMPLE_FOLLOW_UP
+  PAYMENT_FOLLOW_UP
+  ORDER_CONFIRMATION
+  CUSTOM
+}
+
+enum LeadTaskPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum LeadTaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum EmailCampaignStatus {
+  DRAFT
+  SENDING
+  SENT
+  FAILED
+}
+
+enum WhatsAppBroadcastStatus {
+  SENDING
+  SENT
+  PARTIAL
+  FAILED
+}
+
+enum WhatsAppRecipientStatus {
+  PENDING
+  SENT
+  DELIVERED
+  READ
+  FAILED
+}

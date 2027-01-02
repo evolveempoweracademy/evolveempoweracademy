@@ -1,0 +1,27 @@
+-- Dedicated backend role: no schema administration and no browser/API access.
+CREATE ROLE eea_crm_server NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+GRANT USAGE ON SCHEMA public TO eea_crm_server;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."User" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."User" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."Employee" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."Employee" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."Lead" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."Lead" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."LeadActivity" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."LeadActivity" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."LeadTask" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."LeadTask" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."LeadTaskAttachment" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."LeadTaskAttachment" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."LeadTag" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."LeadTag" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."LeadTagAssignment" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."LeadTagAssignment" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."OpsNotification" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."OpsNotification" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."EmailCampaign" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."EmailCampaign" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."WhatsAppBroadcast" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."WhatsAppBroadcast" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public."WhatsAppBroadcastRecipient" TO eea_crm_server;
+CREATE POLICY crm_server_access ON public."WhatsAppBroadcastRecipient" FOR ALL TO eea_crm_server USING (true) WITH CHECK (true);
