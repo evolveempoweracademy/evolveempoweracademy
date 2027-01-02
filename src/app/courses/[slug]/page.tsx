@@ -7,15 +7,110 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
-  CheckCircle2,
-  Clock,
-  IndianRupee,
-  MapPin,
-  Users,
   Award,
+  BookOpen,
+  Briefcase,
+  Building2,
+  Clock,
+  Compass,
+  Heart,
+  IndianRupee,
+  Laptop,
+  MapPin,
+  MessageSquare,
+  Plane,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Users,
 } from "lucide-react";
 import { COURSES, FOUNDER, MOUSUMI_DEB, SITE } from "@/data/site-data";
 import { ContactForm } from "@/components/ContactForm";
+
+const SPOTLIGHT_MEDIA: Record<string, { lead: string; leadAlt: string; join: string; joinAlt: string }> = {
+  "aviation-professional-excellence": {
+    lead: "/images/airport-crew.png",
+    leadAlt: "Airline cabin crew walking together inside an airport terminal",
+    join: "/images/aviation-cohort.jpg",
+    joinAlt: "Aspiring aviation students in a training session",
+  },
+  "hospitality-professional-excellence": {
+    lead: "/images/grooming-workshop.jpg",
+    leadAlt: "Hospitality grooming and guest-service workshop",
+    join: "/images/grooming-detail.jpg",
+    joinAlt: "Professional presentation and hospitality etiquette coaching",
+  },
+  "corporate-professional-excellence": {
+    lead: "/images/eea-classroom-lecture.jpg",
+    leadAlt: "Interactive classroom lecture on workplace readiness",
+    join: "/images/group-discussion.jpg",
+    joinAlt: "Professionals practising group discussion and teamwork",
+  },
+  "professional-readiness-programme-prp": {
+    lead: "/images/eea-cohort-session.jpg",
+    leadAlt: "Career readiness cohort during a guided training session",
+    join: "/images/eea-training-room.jpg",
+    joinAlt: "Evolve & Empower Academy classroom in Pune",
+  },
+  "personality-excellence-mastery": {
+    lead: "/images/personality-cohort.jpg",
+    leadAlt: "Learners building confidence and presence in a workshop",
+    join: "/images/orbit-speaking.jpg",
+    joinAlt: "Small group practising public speaking and communication",
+  },
+  "digital-wellbeing-for-teens": {
+    lead: "/images/group-discussion.jpg",
+    leadAlt: "Teens discussing healthy digital habits together",
+    join: "/images/eea-training-room.jpg",
+    joinAlt: "Guided learning space for online wellbeing sessions",
+  },
+  "mindfulness-mental-resilience": {
+    lead: "/images/yoga-session.jpg",
+    leadAlt: "Mindfulness and breathing practice session",
+    join: "/images/yoga-seminar.jpg",
+    joinAlt: "Guided mindfulness and stress resilience seminar",
+  },
+  "mental-resilience-wellbeing-skills": {
+    lead: "/images/yoga-seminar.jpg",
+    leadAlt: "Interactive resilience and wellbeing seminar",
+    join: "/images/eea-cohort-session.jpg",
+    joinAlt: "Young adults reflecting together during a wellbeing session",
+  },
+  "adolescent-self-care-toolkit": {
+    lead: "/images/yoga-session.jpg",
+    leadAlt: "Calm self-care and daily routine practice",
+    join: "/images/personality-cohort.jpg",
+    joinAlt: "Confident teen learners building everyday self-care habits",
+  },
+};
+
+function renderModuleIcon(label: string, index: number) {
+  const lower = label.toLowerCase();
+  const cls = "h-5 w-5 text-navy-900";
+  if (lower.includes("aviation") || lower.includes("flight")) return <Plane className={cls} />;
+  if (lower.includes("airport") || lower.includes("ground") || lower.includes("front office") || lower.includes("workplace"))
+    return <Building2 className={cls} />;
+  if (lower.includes("safety") || lower.includes("safe") || lower.includes("resilience"))
+    return <ShieldCheck className={cls} />;
+  if (lower.includes("passenger") || lower.includes("guest") || lower.includes("team") || lower.includes("friend"))
+    return <Users className={cls} />;
+  if (lower.includes("groom") || lower.includes("communication") || lower.includes("speaking"))
+    return <MessageSquare className={cls} />;
+  if (lower.includes("interview") || lower.includes("career") || lower.includes("job"))
+    return <Briefcase className={cls} />;
+  if (lower.includes("digital") || lower.includes("productivity") || lower.includes("social media"))
+    return <Laptop className={cls} />;
+  if (lower.includes("breath") || lower.includes("body") || lower.includes("mindful") || lower.includes("self-care") || lower.includes("emotion"))
+    return <Heart className={cls} />;
+  if (lower.includes("map") || lower.includes("know yourself") || lower.includes("moving forward"))
+    return <Compass className={cls} />;
+  if (lower.includes("think") || lower.includes("eq") || lower.includes("sq") || lower.includes("aq") || lower.includes("iq"))
+    return <Target className={cls} />;
+
+  const fallback = [BookOpen, Sparkles, Compass, Users, Briefcase, ShieldCheck];
+  const Icon = fallback[index % fallback.length];
+  return <Icon className={cls} />;
+}
 
 export async function generateStaticParams() {
   return COURSES.map((course) => ({ slug: course.slug }));
@@ -49,6 +144,14 @@ export default async function CourseDetailPage({
   const mentor = isWellbeing
     ? { name: MOUSUMI_DEB.name, portrait: MOUSUMI_DEB.portrait, credentials: MOUSUMI_DEB.headline }
     : { name: FOUNDER.name, portrait: FOUNDER.portrait, credentials: FOUNDER.credentialsLine };
+  const spotlight = SPOTLIGHT_MEDIA[course.slug] ?? {
+    lead: course.image,
+    leadAlt: course.imageAlt,
+    join: "/images/eea-training-room.jpg",
+    joinAlt: "Evolve & Empower Academy training room",
+  };
+  const outlineGridCols =
+    course.highlights.length === 4 ? "sm:grid-cols-2 lg:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
 
   return (
     <>
@@ -66,45 +169,47 @@ export default async function CourseDetailPage({
             All Programs
           </Link>
 
-          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
+          <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-7 space-y-5">
+              <h1 className="font-display text-4xl font-semibold leading-[1.06] sm:text-5xl lg:text-[4.1rem]">
                 {course.title}
               </h1>
-              <p className="font-display italic text-2xl text-ivory-200/80">{course.headline}</p>
-              <p className="text-base leading-relaxed text-ivory-200/80 max-w-xl">
+              <p className="font-display italic text-2xl text-ivory-200/85 sm:text-[1.85rem]">
+                {course.headline}
+              </p>
+              <p className="max-w-2xl text-base leading-relaxed text-ivory-200/85 sm:text-[1.125rem]">
                 {course.description}
               </p>
 
               <div className="grid grid-cols-2 gap-3 pt-3 sm:grid-cols-4">
-                <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
+                <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3.5">
                   <Clock className="h-4 w-4 text-ivory-200/80" />
-                  <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory-200/60">
+                  <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-ivory-200/65">
                     Duration
                   </p>
-                  <p className="text-xs font-semibold text-ivory-50">{course.duration}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-ivory-50">{course.duration}</p>
                 </div>
-                <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
+                <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3.5">
                   <MapPin className="h-4 w-4 text-ivory-200/80" />
-                  <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory-200/60">
+                  <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-ivory-200/65">
                     Format
                   </p>
-                  <p className="text-xs font-semibold text-ivory-50">{course.format}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-ivory-50">{course.format}</p>
                 </div>
-                <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
+                <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3.5">
                   <Users className="h-4 w-4 text-ivory-200/80" />
-                  <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory-200/60">
+                  <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-ivory-200/65">
                     Eligibility
                   </p>
-                  <p className="text-xs font-semibold text-ivory-50">{course.level}</p>
+                  <p className="mt-0.5 text-sm font-semibold text-ivory-50">{course.level}</p>
                 </div>
                 {course.fee && (
-                  <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
+                  <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3.5">
                     <IndianRupee className="h-4 w-4 text-ivory-200/80" />
-                    <p className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-ivory-200/60">
+                    <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-ivory-200/65">
                       Programme Fee
                     </p>
-                    <p className="text-xs font-semibold lining-nums tabular-nums text-ivory-50">
+                    <p className="mt-0.5 text-sm font-semibold lining-nums tabular-nums text-ivory-50">
                       {course.fee}
                     </p>
                   </div>
@@ -112,14 +217,14 @@ export default async function CourseDetailPage({
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
+            <div className="lg:col-span-5">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-[460px] overflow-hidden rounded-3xl border border-white/15 shadow-2xl lg:ml-auto lg:mr-0">
                 <Image
                   src={course.image}
                   alt={course.imageAlt}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 460px, 100vw"
                   className="object-cover object-top"
                 />
               </div>
@@ -128,31 +233,96 @@ export default async function CourseDetailPage({
         </div>
       </section>
 
-      {/* Main Content + Sidebar Inquiry Form */}
-      <section className="bg-ivory-100 py-16 lg:py-24">
+      {/* Course Outline Spotlight */}
+      <section className="border-b border-ivory-300/70 bg-ivory-100 py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <h2 className="text-center font-display text-4xl font-semibold text-navy-900 sm:text-5xl">
+            Course Outline
+          </h2>
+
+          <ul
+            className={`mt-10 grid grid-cols-1 gap-4 ${outlineGridCols}${course.highlights.length === 4 ? " mx-auto max-w-4xl" : ""}`}
+          >
+            {course.highlights.map((item, idx) => (
+              <li
+                key={item}
+                className="flex items-center gap-4 rounded-2xl border border-ivory-300 bg-white px-5 py-5 shadow-[0_12px_30px_-24px_rgba(18,63,50,0.22)]"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ivory-200/80">
+                  {renderModuleIcon(item, idx)}
+                </span>
+                <span className="h-8 w-px shrink-0 bg-ivory-300" aria-hidden="true" />
+                <span className="text-[15px] font-semibold leading-snug text-navy-900 sm:text-base">
+                  {item}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <article className="grid grid-cols-1 overflow-hidden rounded-3xl border border-ivory-300 bg-ivory-200/45 shadow-[0_18px_40px_-28px_rgba(18,63,50,0.22)] sm:grid-cols-12">
+              <div className="relative aspect-[4/3] w-full sm:col-span-5 sm:aspect-auto sm:min-h-[240px]">
+                <Image
+                  src={spotlight.lead}
+                  alt={spotlight.leadAlt}
+                  fill
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:col-span-7 sm:p-8">
+                <h3 className="font-display text-3xl font-semibold leading-tight text-navy-900">
+                  Where it can lead
+                </h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary sm:text-base">
+                  {course.outcome}
+                </p>
+              </div>
+            </article>
+
+            <article className="grid grid-cols-1 overflow-hidden rounded-3xl border border-ivory-300 bg-ivory-200/45 shadow-[0_18px_40px_-28px_rgba(18,63,50,0.22)] sm:grid-cols-12">
+              <div className="relative aspect-[4/3] w-full sm:col-span-5 sm:aspect-auto sm:min-h-[240px]">
+                <Image
+                  src={spotlight.join}
+                  alt={spotlight.joinAlt}
+                  fill
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-6 sm:col-span-7 sm:p-8">
+                <h3 className="font-display text-3xl font-semibold leading-tight text-navy-900">
+                  Who can join
+                </h3>
+                {course.idealFor.length === 1 ? (
+                  <p className="mt-3 text-[15px] font-medium leading-relaxed text-ink-secondary sm:text-base">
+                    {course.idealFor[0]}
+                  </p>
+                ) : (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {course.idealFor.map((who) => (
+                      <span
+                        key={who}
+                        className="rounded-full border border-ivory-300 bg-white px-3.5 py-1.5 text-sm font-medium text-navy-900"
+                      >
+                        {who}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Details, Mentor, FAQs + Sticky Inquiry Form */}
+      <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Detail Column */}
-            <div className="lg:col-span-7 space-y-12">
-              {/* Course Outline */}
-              <div>
-                <h2 className="font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-                  Course Outline
-                </h2>
-                <ul className="mt-6 space-y-3.5">
-                  {course.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3.5 rounded-xl border border-ivory-300 bg-white px-5 py-4 text-sm text-navy-900"
-                    >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage-600" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Special 3-pillar breakdown (e.g. Garbh Sanskar) */}
+            <div className="lg:col-span-7 space-y-10">
+              {/* Special 3-pillar breakdown (if present) */}
               {course.sections && course.sections.length > 0 && (
                 <div className="space-y-5">
                   <h2 className="font-display text-3xl font-semibold text-navy-900">
@@ -181,35 +351,8 @@ export default async function CourseDetailPage({
                 </div>
               )}
 
-              {/* Outcome Box */}
-              <div className="rounded-2xl border border-ivory-300 bg-ivory-200/60 p-7">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
-                  Where it can lead
-                </p>
-                <p className="mt-2 font-display text-2xl font-semibold leading-snug text-navy-900">
-                  {course.outcome}
-                </p>
-              </div>
-
-              {/* Ideal For */}
-              <div>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">
-                  Who can join
-                </h3>
-                <div className="mt-4 flex flex-wrap gap-2.5">
-                  {course.idealFor.map((who) => (
-                    <span
-                      key={who}
-                      className="rounded-full border border-ivory-300 bg-white px-4 py-2 text-xs font-medium text-navy-900"
-                    >
-                      {who}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
               {/* Lead Mentor Mini Card */}
-              <div className="flex flex-col gap-5 rounded-2xl border border-ivory-300 bg-white p-6 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-5 rounded-2xl border border-ivory-300 bg-ivory-100/60 p-6 sm:flex-row sm:items-center">
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-navy-900">
                   <Image
                     src={mentor.portrait}
@@ -232,11 +375,26 @@ export default async function CourseDetailPage({
                   </p>
                 </div>
               </div>
+
+              {/* Course FAQs */}
+              <div aria-labelledby="course-faq-title">
+                <h2 id="course-faq-title" className="font-display text-3xl font-semibold text-navy-900">
+                  Questions about {course.shortTitle}
+                </h2>
+                <dl className="mt-6 divide-y divide-ivory-300">
+                  {questions.map(({ q, a }) => (
+                    <div key={q} className="py-5">
+                      <dt className="font-semibold text-navy-900">{q}</dt>
+                      <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">{a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
 
             {/* Right Sticky Inquiry Form */}
             <div className="lg:col-span-5">
-              <div className="sticky top-28 rounded-3xl border border-ivory-300 bg-white p-7 shadow-[0_24px_60px_-28px_rgba(18,63,50,0.2)]">
+              <div className="sticky top-28 rounded-3xl border border-ivory-300 bg-ivory-50 p-7 shadow-[0_24px_60px_-28px_rgba(18,63,50,0.2)]">
                 <h2 className="font-display text-3xl font-semibold text-navy-900">
                   Enquire for {course.shortTitle}
                 </h2>
@@ -259,22 +417,6 @@ export default async function CourseDetailPage({
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16" aria-labelledby="course-faq-title">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <h2 id="course-faq-title" className="font-display text-3xl font-semibold text-navy-900">
-            Questions about {course.shortTitle}
-          </h2>
-          <dl className="mt-8 divide-y divide-ivory-300">
-            {questions.map(({ q, a }) => (
-              <div key={q} className="py-5">
-                <dt className="font-semibold text-navy-900">{q}</dt>
-                <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">{a}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
