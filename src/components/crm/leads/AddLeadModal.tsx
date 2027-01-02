@@ -20,7 +20,7 @@ interface AddLeadModalProps {
 }
 
 const inputCls =
-  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none transition-all";
+  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none transition-all";
 
 const emptyForm = {
   name: "",
@@ -115,7 +115,7 @@ export const AddLeadModal: React.FC<AddLeadModalProps> = ({ isOpen, onClose, onC
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Link href={`/crm/leads/${duplicate.id}`} className="text-[#162a36] font-semibold hover:underline">
+                <Link href={`/crm/leads/${duplicate.id}`} className="text-[#123f32] font-semibold hover:underline">
                   Open Existing Lead
                 </Link>
                 <span className="text-amber-700">·</span>
@@ -204,7 +204,7 @@ export const AddLeadModal: React.FC<AddLeadModalProps> = ({ isOpen, onClose, onC
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 rounded-lg bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold shadow-xs transition-all disabled:opacity-50"
+              className="px-5 py-2 rounded-lg bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold shadow-xs transition-all disabled:opacity-50"
             >
               {submitting ? "Saving..." : "Add Lead"}
             </button>

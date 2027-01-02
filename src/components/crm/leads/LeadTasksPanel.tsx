@@ -24,7 +24,7 @@ const PRIORITY_STYLES: Record<LeadTaskPriority, string> = {
 };
 
 const inputCls =
-  "block w-full max-w-full min-w-0 appearance-none bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-sm text-[#111827] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none";
+  "block w-full max-w-full min-w-0 appearance-none bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-sm text-[#111827] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none";
 
 export const LeadTasksPanel: React.FC<Props> = ({ leadId, tasks, assignableEmployees, onChange }) => {
   const [showForm, setShowForm] = useState(false);
@@ -84,7 +84,7 @@ export const LeadTasksPanel: React.FC<Props> = ({ leadId, tasks, assignableEmplo
         <h3 className="text-base font-bold text-[#111827]">Tasks</h3>
         <button
           onClick={() => setShowForm((s) => !s)}
-          className="flex items-center gap-1.5 text-sm font-semibold text-[#162a36] hover:text-[#0f1f28]"
+          className="flex items-center gap-1.5 text-sm font-semibold text-[#123f32] hover:text-[#0e3328]"
         >
           <Plus className="w-3.5 h-3.5" />
           New Task
@@ -141,7 +141,7 @@ export const LeadTasksPanel: React.FC<Props> = ({ leadId, tasks, assignableEmplo
             <button type="button" onClick={() => setShowForm(false)} className="px-3 py-1.5 rounded-lg text-sm font-semibold text-[#6B7280]">
               Cancel
             </button>
-            <button type="submit" disabled={submitting} className="px-4 py-1.5 rounded-lg bg-[#162a36] text-white text-sm font-semibold disabled:opacity-50">
+            <button type="submit" disabled={submitting} className="px-4 py-1.5 rounded-lg bg-[#123f32] text-white text-sm font-semibold disabled:opacity-50">
               {submitting ? "Saving..." : "Create Task"}
             </button>
           </div>
@@ -164,7 +164,7 @@ export const LeadTasksPanel: React.FC<Props> = ({ leadId, tasks, assignableEmplo
                   <span className="text-base font-semibold text-[#111827]">{task.title}</span>
                   <span className={`px-2 py-0.5 rounded-full text-xs font-semibold border ${PRIORITY_STYLES[task.priority]}`}>{task.priority}</span>
                   {task.type === "SEND_QUOTATION" && (
-                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#f6eedf] text-[#162a36] border border-[#ead9bc]">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#f6eedf] text-[#123f32] border border-[#ead9bc]">
                       {LEAD_TASK_TYPE_LABELS[task.type]}
                     </span>
                   )}
@@ -197,7 +197,7 @@ export const LeadTasksPanel: React.FC<Props> = ({ leadId, tasks, assignableEmplo
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-base font-medium text-[#111827] line-through">{task.title}</span>
                     {task.type === "SEND_QUOTATION" && (
-                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#f6eedf] text-[#162a36] border border-[#ead9bc]">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[#f6eedf] text-[#123f32] border border-[#ead9bc]">
                         {LEAD_TASK_TYPE_LABELS[task.type]}
                       </span>
                     )}

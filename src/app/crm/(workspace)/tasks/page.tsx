@@ -71,7 +71,7 @@ function CrmTasksContent() {
                 key={v.key}
                 onClick={() => setView(v.key)}
                 className={`px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
-                  view === v.key ? "border-[#162a36] text-[#111827]" : "border-transparent text-[#9CA3AF] hover:text-[#4B5563]"
+                  view === v.key ? "border-[#123f32] text-[#111827]" : "border-transparent text-[#9CA3AF] hover:text-[#4B5563]"
                 }`}
               >
                 {v.label}
@@ -81,7 +81,7 @@ function CrmTasksContent() {
           <select
             value={assignedToId}
             onChange={(e) => setAssignedToId(e.target.value)}
-            className="ml-auto bg-white border border-[#E5E8ED] rounded-xl px-3 py-2 text-sm text-[#111827] focus:border-[#162a36] outline-none"
+            className="ml-auto bg-white border border-[#E5E8ED] rounded-xl px-3 py-2 text-sm text-[#111827] focus:border-[#123f32] outline-none"
           >
             <option value="">All sales reps</option>
             {salesReps.map((rep) => (
@@ -116,7 +116,7 @@ function CrmTasksContent() {
                       {task.lead && (
                         <>
                           <span>·</span>
-                          <Link href={`/crm/leads/${task.lead.id}`} className="font-semibold text-[#162a36] hover:underline">
+                          <Link href={`/crm/leads/${task.lead.id}`} className="font-semibold text-[#123f32] hover:underline">
                             {task.lead.name}
                           </Link>
                         </>

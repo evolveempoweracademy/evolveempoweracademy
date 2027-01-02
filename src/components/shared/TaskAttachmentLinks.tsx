@@ -24,7 +24,7 @@ export const TaskAttachmentLinks: React.FC<TaskAttachmentLinksProps> = ({
   if (!attachments || attachments.length === 0) return null;
 
   const isOps = accent === "ops";
-  const accentText = isOps ? "text-[#00A86B]" : "text-[#162a36]";
+  const accentText = isOps ? "text-[#00A86B]" : "text-[#123f32]";
   const badgeBg = isOps ? "bg-[#E6F7F0] hover:bg-[#D1F2E5]" : "bg-[#f6eedf] hover:bg-[#DDE6DF]";
 
   return (

@@ -37,11 +37,11 @@ interface Props {
 
 const chipCls = (active: boolean) =>
   `px-2.5 py-1 rounded-full text-[13px] font-semibold border transition-colors ${
-    active ? "bg-[#162a36] border-[#162a36] text-white" : "bg-white border-[#E5E8ED] text-[#6B7280] hover:border-[#162a36]"
+    active ? "bg-[#123f32] border-[#123f32] text-white" : "bg-white border-[#E5E8ED] text-[#6B7280] hover:border-[#123f32]"
   }`;
 
 const inputCls =
-  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none";
+  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none";
 
 export const AdvancedFiltersDrawer: React.FC<Props> = ({ isOpen, onClose, filters, onApply, salesReps }) => {
   const [draft, setDraft] = useState<AdvancedFilters>(filters);
@@ -150,7 +150,7 @@ export const AdvancedFiltersDrawer: React.FC<Props> = ({ isOpen, onClose, filter
               onApply(draft);
               onClose();
             }}
-            className="flex-1 px-4 py-2 rounded-lg bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold"
+            className="flex-1 px-4 py-2 rounded-lg bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold"
           >
             Apply Filters
           </button>

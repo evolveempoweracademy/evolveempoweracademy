@@ -52,7 +52,7 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled || programsOpen || mobileOpen
-            ? "bg-ivory-100/95 backdrop-blur-md border-b border-ivory-300 shadow-[0_8px_30px_-20px_rgba(22,42,54,0.22)]"
+            ? "bg-ivory-100/95 backdrop-blur-md border-b border-ivory-300 shadow-[0_8px_30px_-20px_rgba(18,63,50,0.22)]"
             : "bg-ivory-100/80 backdrop-blur-sm border-b border-transparent"
         }`}
       >
@@ -143,7 +143,7 @@ export function Navbar() {
                     transition={{ duration: 0.18, ease: "easeOut" }}
                     className="absolute left-1/2 top-full w-[640px] -translate-x-1/2 pt-4"
                   >
-                    <div className="rounded-2xl border border-ivory-300 bg-ivory-50 p-6 shadow-[0_24px_60px_-20px_rgba(15,31,40,0.28)]">
+                    <div className="rounded-2xl border border-ivory-300 bg-ivory-50 p-6 shadow-[0_24px_60px_-20px_rgba(14,51,40,0.28)]">
                       <div className="grid grid-cols-2 gap-6">
                         {CATEGORY_ORDER.map((category) => {
                           const items = COURSES.filter((c) => c.category === category);

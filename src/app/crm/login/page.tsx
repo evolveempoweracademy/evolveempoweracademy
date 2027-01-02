@@ -84,7 +84,7 @@ function CrmLoginForm() {
 
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-white text-[#111827] select-none font-sans overflow-x-hidden">
-      <div className="hidden lg:flex lg:order-1 relative w-full lg:w-[48%] bg-gradient-to-br from-[#162a36] via-[#2b4a5b] to-[#0f1f28] flex-col justify-between p-10 lg:p-12 overflow-hidden text-white lg:min-h-screen">
+      <div className="hidden lg:flex lg:order-1 relative w-full lg:w-[48%] bg-gradient-to-br from-[#123f32] via-[#236854] to-[#0e3328] flex-col justify-between p-10 lg:p-12 overflow-hidden text-white lg:min-h-screen">
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-black/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -129,7 +129,7 @@ function CrmLoginForm() {
                 <Image src="/images/logo-trimmed.png" alt="Evolve & Empower Academy" width={24} height={24} className="object-contain" unoptimized />
               </div>
               <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#111827]">Evolve & Empower Academy</span>
-              <span className="px-2 py-0.5 text-xs font-bold rounded-md bg-[#162a36]/10 text-[#162a36] border border-[#162a36]/20">SALES CRM</span>
+              <span className="px-2 py-0.5 text-xs font-bold rounded-md bg-[#123f32]/10 text-[#123f32] border border-[#123f32]/20">SALES CRM</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-[#111827] mt-3 tracking-tight">Sales Login</h1>
             <p className="text-sm text-[#6B7280] mt-1">Enter the User ID and password provided by management.</p>
@@ -157,7 +157,7 @@ function CrmLoginForm() {
                 onChange={(e) => setUserId(e.target.value)}
                 placeholder="Enter your employee User ID"
                 autoComplete="username"
-                className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3.5 py-2.5 text-sm sm:text-base text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none transition-all shadow-2xs"
+                className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3.5 py-2.5 text-sm sm:text-base text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none transition-all shadow-2xs"
               />
             </div>
 
@@ -173,7 +173,7 @@ function CrmLoginForm() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   autoComplete="current-password"
-                  className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3.5 pr-10 py-2.5 text-sm sm:text-base text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none transition-all shadow-2xs"
+                  className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3.5 pr-10 py-2.5 text-sm sm:text-base text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none transition-all shadow-2xs"
                 />
                 <button
                   type="button"
@@ -191,7 +191,7 @@ function CrmLoginForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full sm:w-auto min-w-[140px] px-8 py-2.5 rounded-lg bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm sm:text-base font-semibold shadow-sm transition-all duration-150 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full sm:w-auto min-w-[140px] px-8 py-2.5 rounded-lg bg-[#123f32] hover:bg-[#0e3328] text-white text-sm sm:text-base font-semibold shadow-sm transition-all duration-150 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
@@ -207,7 +207,7 @@ function CrmLoginForm() {
 
           <div className="mt-8 p-3 rounded-xl bg-[#F9FAFB] border border-[#ECEEF2] text-sm text-[#6B7280] space-y-1">
             <div className="flex items-center gap-1.5 font-semibold text-[#374151]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#162a36]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#123f32]" />
               <span>Sales Account Notice</span>
             </div>
             <p className="text-[13px] text-[#6B7280] leading-relaxed">
@@ -216,7 +216,7 @@ function CrmLoginForm() {
           </div>
 
           <div className="mt-8 text-center">
-            <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#162a36] hover:text-[#0f1f28] transition-colors">
+            <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#123f32] hover:text-[#0e3328] transition-colors">
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to EvolveEmpowerAcademy.com</span>
             </Link>

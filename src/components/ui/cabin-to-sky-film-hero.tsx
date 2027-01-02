@@ -732,7 +732,7 @@ const CSS = `
 .ctsf {
   --air-paper: #faf8f3;
   --air-cloud: #dde1e4;
-  --air-ink: #162a36;
+  --air-ink: #123f32;
   --air-type: #ffffff;
   --air-type-soft: rgb(255 255 255 / 0.88);
   --air-lift: 0 2px 14px rgb(16 24 34 / 0.28);
@@ -897,7 +897,7 @@ const CSS = `
   padding: 13px 26px;
   border-radius: 999px;
   border: 0;
-  background: #162a36;
+  background: #123f32;
   color: #faf8f3;
   font: inherit;
   font-size: 12px;
@@ -905,12 +905,12 @@ const CSS = `
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 12px 28px -10px rgb(15 31 40 / 0.55);
+  box-shadow: 0 12px 28px -10px rgb(14 51 40 / 0.55);
   transition: transform 180ms ease, background 180ms ease;
 }
 
 .ctsf .air-cta-btn:hover {
-  background: #1e3746;
+  background: #195242;
   transform: translateY(-1px);
 }
 

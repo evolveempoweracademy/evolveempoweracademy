@@ -75,7 +75,7 @@ export const LeadTagEditor: React.FC<Props> = ({ leadId, assignedTags, onChange 
         <span
           key={tag.id}
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-semibold"
-          style={{ backgroundColor: `${tag.color || "#162a36"}1A`, color: tag.color || "#162a36" }}
+          style={{ backgroundColor: `${tag.color || "#123f32"}1A`, color: tag.color || "#123f32" }}
         >
           {tag.name}
           <button onClick={() => removeTag(tag.id)} className="hover:opacity-70">
@@ -87,7 +87,7 @@ export const LeadTagEditor: React.FC<Props> = ({ leadId, assignedTags, onChange 
       {!adding ? (
         <button
           onClick={() => setAdding(true)}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-semibold text-[#9CA3AF] border border-dashed border-[#D1D5DB] hover:border-[#162a36] hover:text-[#162a36]"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[13px] font-semibold text-[#9CA3AF] border border-dashed border-[#D1D5DB] hover:border-[#123f32] hover:text-[#123f32]"
         >
           <Plus className="w-3 h-3" />
           Add Tag
@@ -98,7 +98,7 @@ export const LeadTagEditor: React.FC<Props> = ({ leadId, assignedTags, onChange 
             <button
               key={tag.id}
               onClick={() => addTag(tag.id)}
-              className="px-2.5 py-1 rounded-full text-[13px] font-semibold border border-[#E5E8ED] text-[#6B7280] hover:border-[#162a36] hover:text-[#162a36]"
+              className="px-2.5 py-1 rounded-full text-[13px] font-semibold border border-[#E5E8ED] text-[#6B7280] hover:border-[#123f32] hover:text-[#123f32]"
             >
               {tag.name}
             </button>
@@ -108,7 +108,7 @@ export const LeadTagEditor: React.FC<Props> = ({ leadId, assignedTags, onChange 
             onChange={(e) => setNewTagName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), createAndAddTag())}
             placeholder="New tag..."
-            className="w-24 px-2 py-1 rounded-full text-[13px] border border-[#D1D5DB] outline-none focus:border-[#162a36]"
+            className="w-24 px-2 py-1 rounded-full text-[13px] border border-[#D1D5DB] outline-none focus:border-[#123f32]"
           />
           <button onClick={() => setAdding(false)} className="text-[#9CA3AF] hover:text-[#111827]">
             <X className="w-3.5 h-3.5" />

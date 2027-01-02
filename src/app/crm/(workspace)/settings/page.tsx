@@ -167,7 +167,7 @@ export default function CrmSettingsPage() {
             <button
               onClick={handleSave}
               disabled={saving}
-              className="h-9 px-4 rounded-full bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold flex items-center gap-1.5 disabled:opacity-50"
+              className="h-9 px-4 rounded-full bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold flex items-center gap-1.5 disabled:opacity-50"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? "Saving..." : "Save"}
@@ -184,7 +184,7 @@ export default function CrmSettingsPage() {
                 {profile.image ? (
                   <Image src={profile.image} alt={profile.name} width={96} height={96} className="object-cover w-full h-full" unoptimized />
                 ) : (
-                  <span className="text-3xl font-bold text-[#162a36]">{initials(profile.name)}</span>
+                  <span className="text-3xl font-bold text-[#123f32]">{initials(profile.name)}</span>
                 )}
                 {uploadingPhoto && (
                   <div className="absolute inset-0 rounded-full bg-black/40 flex items-center justify-center">
@@ -204,7 +204,7 @@ export default function CrmSettingsPage() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploadingPhoto}
                 title="Upload photo"
-                className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#162a36] hover:bg-[#0f1f28] text-white flex items-center justify-center shadow-md border-2 border-white disabled:opacity-50"
+                className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#123f32] hover:bg-[#0e3328] text-white flex items-center justify-center shadow-md border-2 border-white disabled:opacity-50"
               >
                 <Camera className="w-3.5 h-3.5" />
               </button>
@@ -216,7 +216,7 @@ export default function CrmSettingsPage() {
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
                   placeholder="Full name"
-                  className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base font-semibold text-center text-[#111827] focus:border-[#162a36] outline-none"
+                  className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base font-semibold text-center text-[#111827] focus:border-[#123f32] outline-none"
                 />
               </div>
             ) : (
@@ -227,7 +227,7 @@ export default function CrmSettingsPage() {
             )}
 
             <div className="flex items-center gap-1.5 mt-3">
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f6eedf] text-[#162a36] border border-[#ead9bc]">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#f6eedf] text-[#123f32] border border-[#ead9bc]">
                 {profile.employeeCode}
               </span>
               <span
@@ -259,7 +259,7 @@ export default function CrmSettingsPage() {
                   value={phoneInput}
                   onChange={(e) => setPhoneInput(e.target.value)}
                   placeholder="9876543210"
-                  className="flex-1 bg-white border border-[#D1D5DB] rounded-lg px-3 py-1.5 text-base text-[#111827] focus:border-[#162a36] outline-none"
+                  className="flex-1 bg-white border border-[#D1D5DB] rounded-lg px-3 py-1.5 text-base text-[#111827] focus:border-[#123f32] outline-none"
                 />
               ) : (
                 <span className="font-medium text-[#111827]">{profile.phone || "—"}</span>
@@ -292,7 +292,7 @@ export default function CrmSettingsPage() {
                 icon={<Trophy className="w-3.5 h-3.5" />}
                 label="Conversion Rate"
                 value={stats?.conversionRate != null ? `${stats.conversionRate}%` : "—"}
-                color="#162a36"
+                color="#123f32"
               />
               <StatTile icon={<Users className="w-3.5 h-3.5" />} label="Activities Logged" value={stats?.activityCount ?? 0} color="#7C3AED" />
             </div>

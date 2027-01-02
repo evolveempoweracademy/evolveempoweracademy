@@ -45,7 +45,7 @@ export default function WhatsAppBroadcastsPage() {
       headerAction={
         <button
           onClick={() => router.push("/crm/whatsapp/new")}
-          className="h-9 px-4 rounded-full bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs"
+          className="h-9 px-4 rounded-full bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs"
         >
           <Plus className="w-3.5 h-3.5" />
           New Broadcast
@@ -56,7 +56,7 @@ export default function WhatsAppBroadcastsPage() {
         <div className="text-center text-sm text-[#9CA3AF] py-12">Loading broadcasts...</div>
       ) : broadcasts.length === 0 ? (
         <div className="p-12 text-center rounded-2xl bg-white border border-[#ECEEF2] space-y-3">
-          <div className="w-12 h-12 rounded-full bg-[#f6eedf] text-[#162a36] mx-auto flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-[#f6eedf] text-[#123f32] mx-auto flex items-center justify-center">
             <MessageCircle className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-bold text-[#111827]">No broadcasts yet</h3>
@@ -65,7 +65,7 @@ export default function WhatsAppBroadcastsPage() {
           </p>
           <Link
             href="/crm/whatsapp/new"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold"
           >
             <Plus className="w-3.5 h-3.5" />
             Create your first broadcast
@@ -79,7 +79,7 @@ export default function WhatsAppBroadcastsPage() {
               href={`/crm/whatsapp/${b.id}`}
               className="flex items-center gap-4 p-4 hover:bg-[#F8F9FB] transition-colors"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#f6eedf] text-[#162a36] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#f6eedf] text-[#123f32] flex items-center justify-center shrink-0">
                 <MessageCircle className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">

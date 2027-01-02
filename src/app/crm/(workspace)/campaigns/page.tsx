@@ -62,7 +62,7 @@ export default function CampaignsPage() {
       headerAction={
         <button
           onClick={() => router.push("/crm/campaigns/new")}
-          className="h-9 px-4 rounded-full bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs"
+          className="h-9 px-4 rounded-full bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs"
         >
           <Plus className="w-3.5 h-3.5" />
           New Campaign
@@ -73,7 +73,7 @@ export default function CampaignsPage() {
         <div className="text-center text-sm text-[#9CA3AF] py-12">Loading campaigns...</div>
       ) : campaigns.length === 0 ? (
         <div className="p-12 text-center rounded-2xl bg-white border border-[#ECEEF2] space-y-3">
-          <div className="w-12 h-12 rounded-full bg-[#f6eedf] text-[#162a36] mx-auto flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-[#f6eedf] text-[#123f32] mx-auto flex items-center justify-center">
             <Mail className="w-6 h-6" />
           </div>
           <h3 className="text-lg font-bold text-[#111827]">No campaigns yet</h3>
@@ -82,7 +82,7 @@ export default function CampaignsPage() {
           </p>
           <Link
             href="/crm/campaigns/new"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold"
           >
             <Plus className="w-3.5 h-3.5" />
             Create your first campaign
@@ -92,7 +92,7 @@ export default function CampaignsPage() {
         <div className="bg-white border border-[#ECEEF2] rounded-2xl divide-y divide-[#F3F4F6]">
           {campaigns.map((c) => (
             <div key={c.id} className="flex items-center gap-4 p-4">
-              <div className="w-9 h-9 rounded-xl bg-[#f6eedf] text-[#162a36] flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#f6eedf] text-[#123f32] flex items-center justify-center shrink-0">
                 <Mail className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">

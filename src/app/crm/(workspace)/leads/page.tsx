@@ -309,7 +309,7 @@ function CrmLeadsContent() {
           </button>
           <button
             onClick={() => setShowAddModal(true)}
-            className="h-9 px-4 rounded-full bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs transition-all active:scale-98"
+            className="h-9 px-4 rounded-full bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold flex items-center gap-1.5 shadow-xs transition-all active:scale-98"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Lead
@@ -330,7 +330,7 @@ function CrmLeadsContent() {
               }}
               className={`px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
                 tab === t.key && !untouchedOnly
-                  ? "border-[#162a36] text-[#111827]"
+                  ? "border-[#123f32] text-[#111827]"
                   : "border-transparent text-[#9CA3AF] hover:text-[#4B5563]"
               }`}
             >
@@ -344,7 +344,7 @@ function CrmLeadsContent() {
                 setUntouchedOnly(false);
                 setPage(1);
               }}
-              className="ml-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#f6eedf] text-[#162a36] border border-[#ead9bc] whitespace-nowrap"
+              className="ml-2 px-3 py-1 rounded-full text-xs font-semibold bg-[#f6eedf] text-[#123f32] border border-[#ead9bc] whitespace-nowrap"
             >
               Untouched Only ×
             </button>
@@ -362,19 +362,19 @@ function CrmLeadsContent() {
                 setPage(1);
               }}
               placeholder="Search by name, phone, email, company, lead ID..."
-              className="w-full bg-white border border-[#E5E8ED] rounded-xl pl-9 pr-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none"
+              className="w-full bg-white border border-[#E5E8ED] rounded-xl pl-9 pr-3 py-2 text-sm text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none"
             />
           </div>
           <button
             onClick={() => setShowFiltersDrawer(true)}
             className={`relative h-9 px-3.5 rounded-xl bg-white border flex items-center gap-1.5 text-sm font-semibold transition-all ${
-              activeFilterCount > 0 ? "border-[#162a36] text-[#162a36]" : "border-[#ECEEF2] text-[#6B7280] hover:text-[#111827]"
+              activeFilterCount > 0 ? "border-[#123f32] text-[#123f32]" : "border-[#ECEEF2] text-[#6B7280] hover:text-[#111827]"
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Filters
             {activeFilterCount > 0 && (
-              <span className="w-5 h-5 rounded-full bg-[#162a36] text-white text-xs font-bold flex items-center justify-center">
+              <span className="w-5 h-5 rounded-full bg-[#123f32] text-white text-xs font-bold flex items-center justify-center">
                 {activeFilterCount}
               </span>
             )}
@@ -412,7 +412,7 @@ function CrmLeadsContent() {
                     type="button"
                     disabled={page <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="h-8 px-2.5 rounded-lg text-sm font-semibold text-[#4B5563] bg-white border border-[#ECEEF2] hover:border-[#162a36] disabled:opacity-40"
+                    className="h-8 px-2.5 rounded-lg text-sm font-semibold text-[#4B5563] bg-white border border-[#ECEEF2] hover:border-[#123f32] disabled:opacity-40"
                   >
                     Prev
                   </button>
@@ -423,7 +423,7 @@ function CrmLeadsContent() {
                     type="button"
                     disabled={page >= totalPages}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                    className="h-8 px-2.5 rounded-lg text-sm font-semibold text-[#4B5563] bg-white border border-[#ECEEF2] hover:border-[#162a36] disabled:opacity-40"
+                    className="h-8 px-2.5 rounded-lg text-sm font-semibold text-[#4B5563] bg-white border border-[#ECEEF2] hover:border-[#123f32] disabled:opacity-40"
                   >
                     Next
                   </button>
@@ -461,7 +461,7 @@ function CrmLeadsContent() {
                     type="checkbox"
                     checked={leads.length > 0 && selected.size === leads.length}
                     onChange={toggleSelectAll}
-                    className="w-4 h-4 rounded border-[#D1D5DB] text-[#162a36] focus:ring-[#162a36] cursor-pointer"
+                    className="w-4 h-4 rounded border-[#D1D5DB] text-[#123f32] focus:ring-[#123f32] cursor-pointer"
                   />
                 </th>
                 <th>Prospective Student</th>
@@ -499,12 +499,12 @@ function CrmLeadsContent() {
                         type="checkbox"
                         checked={selected.has(lead.id)}
                         onChange={() => toggleSelect(lead.id)}
-                        className="w-4 h-4 rounded border-[#D1D5DB] text-[#162a36] focus:ring-[#162a36] cursor-pointer"
+                        className="w-4 h-4 rounded border-[#D1D5DB] text-[#123f32] focus:ring-[#123f32] cursor-pointer"
                       />
                     </td>
                     <td>
-                      <Link href={`/crm/leads/${lead.id}`} className="flex items-center gap-1.5 font-semibold text-[#111827] hover:text-[#162a36]">
-                        {lead.isFavourite && <Star className="w-3 h-3 text-[#162a36] fill-[#162a36]" />}
+                      <Link href={`/crm/leads/${lead.id}`} className="flex items-center gap-1.5 font-semibold text-[#111827] hover:text-[#123f32]">
+                        {lead.isFavourite && <Star className="w-3 h-3 text-[#123f32] fill-[#123f32]" />}
                         {lead.name}
                       </Link>
                       {lead.openTaskCount != null && lead.openTaskCount > 0 && (

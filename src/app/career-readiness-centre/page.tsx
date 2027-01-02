@@ -129,7 +129,7 @@ export default function CareerReadinessCentrePage() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-ivory-300 bg-navy-900 shadow-[0_28px_60px_-28px_rgba(22,42,54,0.25)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-ivory-300 bg-navy-900 shadow-[0_28px_60px_-28px_rgba(18,63,50,0.25)]">
                 <Image
                   src="/images/interview-prep.jpg"
                   alt="One-on-one career counselling and mock interview preparation at Evolve & Empower Academy"

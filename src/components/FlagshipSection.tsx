@@ -108,7 +108,7 @@ export function FlagshipSection() {
               <Link
                 key={course.slug}
                 href={`/courses/${course.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-ivory-300 bg-white p-7 transition-all hover:-translate-y-0.5 hover:border-navy-900/35 hover:shadow-[0_18px_40px_-24px_rgba(22,42,54,0.2)] sm:p-8"
+                className="group flex flex-col justify-between rounded-2xl border border-ivory-300 bg-white p-7 transition-all hover:-translate-y-0.5 hover:border-navy-900/35 hover:shadow-[0_18px_40px_-24px_rgba(18,63,50,0.2)] sm:p-8"
               >
                 <div>
                   <p className="text-xs font-medium lining-nums tabular-nums text-ink-muted">

@@ -2,7 +2,7 @@ import React from "react";
 
 export const Sparkline: React.FC<{ data: number[]; color?: string; width?: number; height?: number }> = ({
   data,
-  color = "#162a36",
+  color = "#123f32",
   width = 120,
   height = 36,
 }) => {

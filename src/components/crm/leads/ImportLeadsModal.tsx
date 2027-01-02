@@ -135,7 +135,7 @@ export const ImportLeadsModal: React.FC<ImportLeadsModalProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="w-full border-2 border-dashed border-[#E5E8ED] hover:border-[#162a36] rounded-xl p-5 flex flex-col items-center gap-1.5 text-[#6B7280] hover:text-[#162a36] transition-colors"
+            className="w-full border-2 border-dashed border-[#E5E8ED] hover:border-[#123f32] rounded-xl p-5 flex flex-col items-center gap-1.5 text-[#6B7280] hover:text-[#123f32] transition-colors"
           >
             {fileName ? <FileText className="w-6 h-6" /> : <Upload className="w-6 h-6" />}
             <span className="text-sm font-semibold">{fileName || "Click to choose a CSV file"}</span>
@@ -159,7 +159,7 @@ export const ImportLeadsModal: React.FC<ImportLeadsModalProps> = ({
               <div className="divide-y divide-[#F3F4F6] max-h-56 overflow-y-auto">
                 {csvColumns.map((col) => (
                   <div key={col.key} className="grid grid-cols-12 items-center gap-2 px-3.5 py-2 text-sm">
-                    <div className="col-span-4 font-semibold text-[#162a36] truncate" title={col.label}>
+                    <div className="col-span-4 font-semibold text-[#123f32] truncate" title={col.label}>
                       {col.label}
                     </div>
                     <div className="col-span-4 text-xs text-[#6f8089] truncate" title={col.sample || "Empty"}>
@@ -174,7 +174,7 @@ export const ImportLeadsModal: React.FC<ImportLeadsModalProps> = ({
                             [col.key]: e.target.value as CrmImportField,
                           }))
                         }
-                        className="w-full bg-white border border-[#D1D5DB] rounded-lg px-2 py-1 text-xs font-medium text-[#162a36] focus:border-[#162a36] outline-none"
+                        className="w-full bg-white border border-[#D1D5DB] rounded-lg px-2 py-1 text-xs font-medium text-[#123f32] focus:border-[#123f32] outline-none"
                       >
                         {IMPORT_FIELD_OPTIONS.map((opt) => (
                           <option key={opt.value} value={opt.value}>
@@ -193,7 +193,7 @@ export const ImportLeadsModal: React.FC<ImportLeadsModalProps> = ({
             <div>
               <label className="block text-sm font-semibold text-[#374151] mb-1.5">Default Source</label>
               <select
-                className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none"
+                className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none"
                 value={defaultSource}
                 onChange={(e) => setDefaultSource(e.target.value)}
               >
@@ -207,7 +207,7 @@ export const ImportLeadsModal: React.FC<ImportLeadsModalProps> = ({
             <div>
               <label className="block text-sm font-semibold text-[#374151] mb-1.5">Assign To</label>
               <select
-                className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none"
+                className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none"
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
               >
@@ -251,7 +251,7 @@ export const ImportLeadsModal: React.FC<ImportLeadsModalProps> = ({
               type="button"
               onClick={handleImport}
               disabled={importing || !csvText || !hasIdentifierMapping}
-              className="px-5 py-2 rounded-lg bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold shadow-xs transition-all disabled:opacity-50"
+              className="px-5 py-2 rounded-lg bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold shadow-xs transition-all disabled:opacity-50"
             >
               {importing ? "Importing..." : "Import Leads"}
             </button>

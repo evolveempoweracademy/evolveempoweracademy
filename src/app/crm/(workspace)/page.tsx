@@ -161,7 +161,7 @@ export default function CrmDashboardPage() {
       headerAction={
         <Link
           href="/crm/leads"
-          className="h-9 px-4 sm:px-5 rounded-full bg-[#162a36] hover:bg-[#0f1f28] text-white text-sm font-semibold flex items-center gap-2 shadow-xs transition-all active:scale-98"
+          className="h-9 px-4 sm:px-5 rounded-full bg-[#123f32] hover:bg-[#0e3328] text-white text-sm font-semibold flex items-center gap-2 shadow-xs transition-all active:scale-98"
         >
           View All Leads
         </Link>
@@ -189,7 +189,7 @@ export default function CrmDashboardPage() {
             <select
               value={assignedToId}
               onChange={(e) => setAssignedToId(e.target.value)}
-              className="bg-white border border-[#E5E8ED] rounded-xl px-3 py-2 text-sm font-semibold text-[#111827] focus:border-[#162a36] outline-none"
+              className="bg-white border border-[#E5E8ED] rounded-xl px-3 py-2 text-sm font-semibold text-[#111827] focus:border-[#123f32] outline-none"
             >
               <option value="">All Sales Reps</option>
               <option value="unassigned">Unassigned Only</option>
@@ -205,7 +205,7 @@ export default function CrmDashboardPage() {
               onClick={() => setShowMethodology((s) => !s)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors ${
                 showMethodology
-                  ? "bg-[#f6eedf] border-[#ead9bc] text-[#162a36]"
+                  ? "bg-[#f6eedf] border-[#ead9bc] text-[#123f32]"
                   : "bg-white border-[#E5E8ED] text-[#4B5563] hover:border-[#D1D5DB]"
               }`}
             >
@@ -218,27 +218,27 @@ export default function CrmDashboardPage() {
         {showMethodology && (
           <div className="bg-[#F7FAF8] border border-[#ead9bc] rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-[#374151] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             <div>
-              <span className="font-bold text-[#162a36] block">Avg First Response Time</span>
+              <span className="font-bold text-[#123f32] block">Avg First Response Time</span>
               Measures exact gap from <code className="text-xs">lead.createdAt</code> to the first human rep touch (Call, WhatsApp, Email, Meeting, Follow-up, or manual Stage change). Excludes automated CSV import or inbound webhook logs. Shows median &amp; 24h SLA rate once ≥1 lead is contacted.
             </div>
             <div>
-              <span className="font-bold text-[#162a36] block">Contact Coverage (%)</span>
+              <span className="font-bold text-[#123f32] block">Contact Coverage (%)</span>
               Percentage of total leads that have at least one logged rep touchpoint, <code className="text-xs">lastContactedAt</code>, or stage progression past New Lead. Highlights untouched leads needing immediate first-call action.
             </div>
             <div>
-              <span className="font-bold text-[#162a36] block">Lead Conversion &amp; Win Rate</span>
+              <span className="font-bold text-[#123f32] block">Lead Conversion &amp; Win Rate</span>
               <strong>Conversion Rate</strong> = <code className="text-xs">(Converted + Closed) / Total Leads × 100</code>. <strong>Win Rate</strong> = <code className="text-xs">Converted / (Converted + Not Interested) × 100</code> once deals reach final outcome.
             </div>
             <div>
-              <span className="font-bold text-[#162a36] block">Active Pipeline Value &amp; Seats</span>
+              <span className="font-bold text-[#123f32] block">Active Pipeline Value &amp; Seats</span>
               Sum of <code className="text-xs">expectedValue</code> (₹) and <code className="text-xs">quantity</code> (seats) across all non-terminal leads (excluding Converted, Closed, Not Interested).
             </div>
             <div>
-              <span className="font-bold text-[#162a36] block">Sales Activity Volume</span>
+              <span className="font-bold text-[#123f32] block">Sales Activity Volume</span>
               Counts rep-logged Calls, WhatsApp messages, Emails, and Meetings within the selected period.
             </div>
             <div>
-              <span className="font-bold text-[#162a36] block">Source ROI &amp; Rep Leaderboard</span>
+              <span className="font-bold text-[#123f32] block">Source ROI &amp; Rep Leaderboard</span>
               Aggregates live leads, contacted %, converted %, revenue, and open tasks grouped by Lead Source and Owner.
             </div>
           </div>
@@ -281,7 +281,7 @@ export default function CrmDashboardPage() {
                   {stats.contactCoverage.unassignedActive > 0 && (
                     <Link
                       href="/crm/leads?assignedToId=unassigned"
-                      className="px-3.5 py-2 rounded-xl bg-[#162a36] hover:bg-[#0f1f28] text-xs font-semibold text-white transition-colors"
+                      className="px-3.5 py-2 rounded-xl bg-[#123f32] hover:bg-[#0e3328] text-xs font-semibold text-white transition-colors"
                     >
                       Assign owners
                     </Link>
@@ -294,11 +294,11 @@ export default function CrmDashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               <Link
                 href="/crm/leads"
-                className="bg-white border border-[#ECEEF2] hover:border-[#162a36] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex items-center justify-between gap-4 transition-colors"
+                className="bg-white border border-[#ECEEF2] hover:border-[#123f32] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex items-center justify-between gap-4 transition-colors"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-[#6B7280] text-sm font-semibold">
-                    <Users className="w-4 h-4 text-[#162a36]" />
+                    <Users className="w-4 h-4 text-[#123f32]" />
                     <span>Total Leads</span>
                   </div>
                   <div className="flex items-baseline gap-2 mt-2">
@@ -326,10 +326,10 @@ export default function CrmDashboardPage() {
 
               <Link
                 href="/crm/leads?untouched=1"
-                className="bg-white border border-[#ECEEF2] hover:border-[#162a36] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)] transition-colors"
+                className="bg-white border border-[#ECEEF2] hover:border-[#123f32] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)] transition-colors"
               >
                 <div className="flex items-center gap-2 text-[#6B7280] text-sm font-semibold">
-                  <Target className="w-4 h-4 text-[#162a36]" />
+                  <Target className="w-4 h-4 text-[#123f32]" />
                   <span>Contact Coverage</span>
                 </div>
                 <div className="flex items-baseline gap-2 mt-2">
@@ -346,7 +346,7 @@ export default function CrmDashboardPage() {
 
               <div className="bg-white border border-[#ECEEF2] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
                 <div className="flex items-center gap-2 text-[#6B7280] text-sm font-semibold">
-                  <Clock className="w-4 h-4 text-[#162a36]" />
+                  <Clock className="w-4 h-4 text-[#123f32]" />
                   <span>Avg 1st Response Time</span>
                 </div>
                 <div className="flex items-baseline gap-2 mt-2">
@@ -354,7 +354,7 @@ export default function CrmDashboardPage() {
                     {formatDurationHours(stats.avgResponseTimeHours)}
                   </span>
                   {stats.within24hRatePct != null && (
-                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f6eedf] text-[#162a36]">
+                    <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f6eedf] text-[#123f32]">
                       {stats.within24hRatePct}% ≤ 24h
                     </span>
                   )}
@@ -368,7 +368,7 @@ export default function CrmDashboardPage() {
 
               <div className="bg-white border border-[#ECEEF2] rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
                 <div className="flex items-center gap-2 text-[#6B7280] text-sm font-semibold">
-                  <Trophy className="w-4 h-4 text-[#162a36]" />
+                  <Trophy className="w-4 h-4 text-[#123f32]" />
                   <span>Lead Conversion Rate</span>
                 </div>
                 <div className="flex items-baseline gap-2 mt-2">
@@ -389,7 +389,7 @@ export default function CrmDashboardPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white border border-[#ECEEF2] rounded-2xl p-5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#6B7280] mb-1">
-                  <IndianRupee className="w-4 h-4 text-[#162a36]" />
+                  <IndianRupee className="w-4 h-4 text-[#123f32]" />
                   <span>Active Pipeline Value</span>
                 </div>
                 <div className="text-3xl font-bold text-[#111827]">{formatInr(stats.pipelineValue)}</div>
@@ -414,7 +414,7 @@ export default function CrmDashboardPage() {
 
               <div className="bg-white border border-[#ECEEF2] rounded-2xl p-5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#6B7280] mb-1">
-                  <PhoneCall className="w-4 h-4 text-[#162a36]" />
+                  <PhoneCall className="w-4 h-4 text-[#123f32]" />
                   <span>Sales Activities ({rangeLabel})</span>
                 </div>
                 <div className="text-3xl font-bold text-[#111827]">
@@ -427,10 +427,10 @@ export default function CrmDashboardPage() {
 
               <Link
                 href="/crm/tasks?view=overdue"
-                className="bg-white border border-[#ECEEF2] hover:border-[#162a36] rounded-2xl p-5 transition-colors"
+                className="bg-white border border-[#ECEEF2] hover:border-[#123f32] rounded-2xl p-5 transition-colors"
               >
                 <div className="flex items-center gap-2 text-sm font-semibold text-[#6B7280] mb-1">
-                  <CheckCircle2 className="w-4 h-4 text-[#162a36]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#123f32]" />
                   <span>Tasks &amp; Follow-up SLA</span>
                 </div>
                 <div className="flex items-baseline gap-2">
@@ -466,7 +466,7 @@ export default function CrmDashboardPage() {
                       className="block group"
                     >
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="font-semibold text-[#374151] group-hover:text-[#162a36]">{f.label}</span>
+                        <span className="font-semibold text-[#374151] group-hover:text-[#123f32]">{f.label}</span>
                         <span className="text-[#6B7280]">
                           <strong className="text-[#111827]">{f.count}</strong> ({f.pct}%)
                           {f.units > 0 && ` · ${f.units.toLocaleString("en-IN")} seats`}
@@ -475,7 +475,7 @@ export default function CrmDashboardPage() {
                       </div>
                       <div className="w-full bg-[#F1F3F7] rounded-full h-3 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#162a36] group-hover:bg-[#0f1f28] transition-all"
+                          className="h-full rounded-full bg-[#123f32] group-hover:bg-[#0e3328] transition-all"
                           style={{ width: `${Math.max(f.pct, f.count > 0 ? 3 : 0)}%` }}
                         />
                       </div>
@@ -511,7 +511,7 @@ export default function CrmDashboardPage() {
                             <td className="py-2.5 pr-3">
                               <Link
                                 href={`/crm/leads?source=${encodeURIComponent(src.source)}`}
-                                className="font-semibold text-[#111827] hover:text-[#162a36]"
+                                className="font-semibold text-[#111827] hover:text-[#123f32]"
                               >
                                 {src.label}
                               </Link>
@@ -567,7 +567,7 @@ export default function CrmDashboardPage() {
                             <td className="py-2.5 pr-3">
                               <Link
                                 href={`/crm/leads?assignedToId=${encodeURIComponent(rep.id)}`}
-                                className="font-semibold text-[#111827] hover:text-[#162a36] block"
+                                className="font-semibold text-[#111827] hover:text-[#123f32] block"
                               >
                                 {rep.name}
                               </Link>
@@ -579,7 +579,7 @@ export default function CrmDashboardPage() {
                             <td className="py-2.5 px-2 text-right text-[#4B5563]">
                               {rep.contactedLeads} <span className="text-[#9CA3AF]">({rep.contactRatePct}%)</span>
                             </td>
-                            <td className="py-2.5 px-2 text-right font-semibold text-[#162a36]">
+                            <td className="py-2.5 px-2 text-right font-semibold text-[#123f32]">
                               {rep.activitiesCount}
                             </td>
                             <td className="py-2.5 px-2 text-right font-semibold text-[#10B981]">
@@ -602,7 +602,7 @@ export default function CrmDashboardPage() {
               <div className="lg:col-span-5 bg-white border border-[#ECEEF2] rounded-2xl p-5">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-base font-bold text-[#111827]">Recent Leads</h2>
-                  <Link href="/crm/leads" className="text-sm font-semibold text-[#162a36] hover:text-[#0f1f28]">
+                  <Link href="/crm/leads" className="text-sm font-semibold text-[#123f32] hover:text-[#0e3328]">
                     View all
                   </Link>
                 </div>

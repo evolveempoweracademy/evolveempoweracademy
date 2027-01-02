@@ -236,7 +236,7 @@ export default async function CourseDetailPage({
 
             {/* Right Sticky Inquiry Form */}
             <div className="lg:col-span-5">
-              <div className="sticky top-28 rounded-3xl border border-ivory-300 bg-white p-7 shadow-[0_24px_60px_-28px_rgba(22,42,54,0.2)]">
+              <div className="sticky top-28 rounded-3xl border border-ivory-300 bg-white p-7 shadow-[0_24px_60px_-28px_rgba(18,63,50,0.2)]">
                 <h2 className="font-display text-3xl font-semibold text-navy-900">
                   Enquire for {course.shortTitle}
                 </h2>

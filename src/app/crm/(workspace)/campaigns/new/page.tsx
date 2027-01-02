@@ -18,12 +18,12 @@ const LEAD_SOURCES = Object.keys(LEAD_SOURCE_LABELS) as LeadSource[];
 const DEFAULT_BODY_HTML = `<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color:#111827;">
   <h2 style="margin-bottom: 12px;">Hi there,</h2>
   <p style="line-height:1.6; color:#374151;">Write your message here...</p>
-  <a href="https://www.evolveempoweracademy.com" style="display:inline-block;margin-top:16px;padding:10px 20px;background:#162a36;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">Explore Courses</a>
+  <a href="https://www.evolveempoweracademy.com" style="display:inline-block;margin-top:16px;padding:10px 20px;background:#123f32;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;">Explore Courses</a>
   ${DEFAULT_CAMPAIGN_FOOTER_HTML}
 </div>`;
 
 const inputCls =
-  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none";
+  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none";
 
 export default function NewCampaignPage() {
   const router = useRouter();
@@ -157,10 +157,10 @@ export default function NewCampaignPage() {
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-[13px] font-semibold text-[#9CA3AF] uppercase">Email body (HTML)</label>
                 <div className="flex items-center gap-2">
-                  <button type="button" onClick={insertFirstName} className="text-[13px] font-semibold text-[#162a36] hover:underline">
+                  <button type="button" onClick={insertFirstName} className="text-[13px] font-semibold text-[#123f32] hover:underline">
                     Insert first name
                   </button>
-                  <button type="button" onClick={insertUnsubscribeTag} className="text-[13px] font-semibold text-[#162a36] hover:underline">
+                  <button type="button" onClick={insertUnsubscribeTag} className="text-[13px] font-semibold text-[#123f32] hover:underline">
                     Insert unsubscribe link
                   </button>
                 </div>
@@ -198,7 +198,7 @@ export default function NewCampaignPage() {
                 checked={filter.includeLeads}
                 onChange={(e) => setFilter((f) => ({ ...f, includeLeads: e.target.checked }))}
               />
-              <Users className="w-3.5 h-3.5 text-[#162a36]" />
+              <Users className="w-3.5 h-3.5 text-[#123f32]" />
               Leads
             </label>
             {filter.includeLeads && (
@@ -215,8 +215,8 @@ export default function NewCampaignPage() {
                         onClick={() => toggleStage(stage)}
                         className={`px-2.5 py-1 rounded-full text-[13px] font-semibold border transition-colors ${
                           (filter.leadStages || []).includes(stage)
-                            ? "bg-[#162a36] text-white border-[#162a36]"
-                            : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#162a36]"
+                            ? "bg-[#123f32] text-white border-[#123f32]"
+                            : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#123f32]"
                         }`}
                       >
                         {LEAD_STAGE_LABELS[stage]}
@@ -236,8 +236,8 @@ export default function NewCampaignPage() {
                         onClick={() => toggleSource(source)}
                         className={`px-2.5 py-1 rounded-full text-[13px] font-semibold border transition-colors ${
                           (filter.leadSources || []).includes(source)
-                            ? "bg-[#162a36] text-white border-[#162a36]"
-                            : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#162a36]"
+                            ? "bg-[#123f32] text-white border-[#123f32]"
+                            : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#123f32]"
                         }`}
                       >
                         {LEAD_SOURCE_LABELS[source]}
@@ -254,7 +254,7 @@ export default function NewCampaignPage() {
                 checked={filter.includeCustomers}
                 onChange={(e) => setFilter((f) => ({ ...f, includeCustomers: e.target.checked }))}
               />
-              <UserCheck className="w-3.5 h-3.5 text-[#162a36]" />
+              <UserCheck className="w-3.5 h-3.5 text-[#123f32]" />
               Existing students
             </label>
           </div>
@@ -287,7 +287,7 @@ export default function NewCampaignPage() {
             <button
               onClick={() => submit(true)}
               disabled={submitting || !previewCount}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#162a36] hover:bg-[#0f1f28] text-white text-base font-bold disabled:opacity-50"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#123f32] hover:bg-[#0e3328] text-white text-base font-bold disabled:opacity-50"
             >
               {submitting ? "Working..." : `Send Now to ${previewCount ?? 0} people`}
             </button>

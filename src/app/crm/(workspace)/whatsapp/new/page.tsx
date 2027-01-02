@@ -12,7 +12,7 @@ const LEAD_SOURCES = Object.keys(LEAD_SOURCE_LABELS) as LeadSource[];
 const LEAD_NAME_TOKEN = "{{lead_name}}";
 
 const inputCls =
-  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#162a36] focus:ring-2 focus:ring-[#162a36]/20 outline-none";
+  "w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-base text-[#111827] focus:border-[#123f32] focus:ring-2 focus:ring-[#123f32]/20 outline-none";
 
 export default function NewWhatsAppBroadcastPage() {
   const router = useRouter();
@@ -224,8 +224,8 @@ export default function NewWhatsAppBroadcastPage() {
                       onClick={() => toggleStage(stage)}
                       className={`px-2.5 py-1 rounded-full text-[13px] font-semibold border transition-colors ${
                         (filter.leadStages || []).includes(stage)
-                          ? "bg-[#162a36] text-white border-[#162a36]"
-                          : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#162a36]"
+                          ? "bg-[#123f32] text-white border-[#123f32]"
+                          : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#123f32]"
                       }`}
                     >
                       {LEAD_STAGE_LABELS[stage]}
@@ -245,8 +245,8 @@ export default function NewWhatsAppBroadcastPage() {
                       onClick={() => toggleSource(source)}
                       className={`px-2.5 py-1 rounded-full text-[13px] font-semibold border transition-colors ${
                         (filter.leadSources || []).includes(source)
-                          ? "bg-[#162a36] text-white border-[#162a36]"
-                          : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#162a36]"
+                          ? "bg-[#123f32] text-white border-[#123f32]"
+                          : "bg-white text-[#6B7280] border-[#E5E8ED] hover:border-[#123f32]"
                       }`}
                     >
                       {LEAD_SOURCE_LABELS[source]}
@@ -275,7 +275,7 @@ export default function NewWhatsAppBroadcastPage() {
             <button
               onClick={submit}
               disabled={submitting || !previewCount || !selectedTemplate}
-              className="w-full px-4 py-2.5 rounded-xl bg-[#162a36] hover:bg-[#0f1f28] text-white text-base font-bold disabled:opacity-50"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#123f32] hover:bg-[#0e3328] text-white text-base font-bold disabled:opacity-50"
             >
               {submitting ? "Working..." : `Send Now to ${previewCount ?? 0} leads`}
             </button>

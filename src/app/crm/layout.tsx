@@ -13,5 +13,5 @@ export default function RootCrmLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="crm-root w-full min-h-screen bg-[#faf8f3] text-[#162a36]">{children}</div>;
+  return <div className="crm-root w-full min-h-screen bg-[#faf8f3] text-[#123f32]">{children}</div>;
 }

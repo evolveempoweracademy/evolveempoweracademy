@@ -51,7 +51,7 @@ export const CrmHeader: React.FC<CrmHeaderProps> = ({
         >
           <Bell className="w-4 h-4" />
           {unreadNotificationsCount > 0 && (
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#162a36]" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#123f32]" />
           )}
         </button>
       </div>

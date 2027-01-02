@@ -50,8 +50,8 @@ export const ProductCategoryPicker: React.FC<Props> = ({ value, onChange, disabl
             onClick={() => toggle(category)}
             className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-[13px] font-medium transition-colors disabled:opacity-50 ${
               selected
-                ? "bg-[#162a36] border-[#162a36] text-white"
-                : "bg-white border-[#D1D5DB] text-[#374151] hover:border-[#162a36]"
+                ? "bg-[#123f32] border-[#123f32] text-white"
+                : "bg-white border-[#D1D5DB] text-[#374151] hover:border-[#123f32]"
             }`}
           >
             {selected && <Check className="w-3.5 h-3.5" />}

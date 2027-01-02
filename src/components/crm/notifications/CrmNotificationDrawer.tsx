@@ -70,14 +70,14 @@ export const CrmNotificationDrawer: React.FC<CrmNotificationDrawerProps> = ({ is
         <div className="w-screen max-w-md bg-white border-l border-[#ECEEF2] shadow-2xl flex flex-col font-sans">
           <div className="p-4 sm:p-5 border-b border-[#ECEEF2] flex items-center justify-between bg-white shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#f6eedf] text-[#162a36] flex items-center justify-center shadow-xs">
+              <div className="w-9 h-9 rounded-xl bg-[#f6eedf] text-[#123f32] flex items-center justify-center shadow-xs">
                 <Bell className="w-4 h-4" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-base font-bold text-[#111827]">Notifications</h3>
                   {unreadCount > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#f6eedf] text-[#162a36] border border-[#ead9bc]">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#f6eedf] text-[#123f32] border border-[#ead9bc]">
                       {unreadCount} new
                     </span>
                   )}
@@ -91,7 +91,7 @@ export const CrmNotificationDrawer: React.FC<CrmNotificationDrawerProps> = ({ is
                 <button
                   type="button"
                   onClick={handleMarkAllRead}
-                  className="text-[13px] font-semibold text-[#162a36] hover:text-[#0f1f28] px-2.5 py-1.5 rounded-lg hover:bg-[#f6eedf] flex items-center gap-1 transition-colors"
+                  className="text-[13px] font-semibold text-[#123f32] hover:text-[#0e3328] px-2.5 py-1.5 rounded-lg hover:bg-[#f6eedf] flex items-center gap-1 transition-colors"
                 >
                   <CheckCheck className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Mark read</span>
@@ -145,7 +145,7 @@ export const CrmNotificationDrawer: React.FC<CrmNotificationDrawerProps> = ({ is
               </div>
             ) : displayed.length === 0 ? (
               <div className="py-16 px-4 text-center flex flex-col items-center justify-center space-y-3">
-                <div className="w-14 h-14 rounded-2xl bg-[#f6eedf] text-[#162a36] flex items-center justify-center shadow-xs">
+                <div className="w-14 h-14 rounded-2xl bg-[#f6eedf] text-[#123f32] flex items-center justify-center shadow-xs">
                   <Bell className="w-7 h-7" />
                 </div>
                 <div className="space-y-1">
@@ -163,18 +163,18 @@ export const CrmNotificationDrawer: React.FC<CrmNotificationDrawerProps> = ({ is
                   key={item.id}
                   onClick={() => !item.isReadByMe && handleMarkRead(item.id)}
                   className={`p-3.5 rounded-xl border transition-all cursor-pointer shadow-xs ${
-                    item.isReadByMe ? "bg-white border-[#ECEEF2] hover:border-[#D1D5DB]" : "bg-[#F7FAF8] border-[#ead9bc] hover:border-[#162a36]/60"
+                    item.isReadByMe ? "bg-white border-[#ECEEF2] hover:border-[#D1D5DB]" : "bg-[#F7FAF8] border-[#ead9bc] hover:border-[#123f32]/60"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex items-start gap-2.5">
-                      <div className="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center mt-0.5 bg-[#f6eedf] text-[#162a36]">
+                      <div className="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center mt-0.5 bg-[#f6eedf] text-[#123f32]">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                       </div>
                       <div>
                         <div className="flex items-center gap-1.5">
                           <span className="font-bold text-sm text-[#111827]">{item.title}</span>
-                          {!item.isReadByMe && <span className="w-2 h-2 rounded-full bg-[#162a36] shrink-0" />}
+                          {!item.isReadByMe && <span className="w-2 h-2 rounded-full bg-[#123f32] shrink-0" />}
                         </div>
                         <p className="text-sm text-[#4B5563] mt-0.5 leading-relaxed">{item.message}</p>
                       </div>
@@ -195,7 +195,7 @@ export const CrmNotificationDrawer: React.FC<CrmNotificationDrawerProps> = ({ is
                               href={getAttachmentDownloadHref(url, item.leadTaskId || undefined)}
                               download={fileName}
                               onClick={(e) => e.stopPropagation()}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f6eedf] text-[#162a36] hover:bg-[#DDE6DF] font-semibold text-xs transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f6eedf] text-[#123f32] hover:bg-[#DDE6DF] font-semibold text-xs transition-colors"
                               title={`Download ${fileName}`}
                             >
                               <FileText className="w-3 h-3 shrink-0" />
@@ -209,7 +209,7 @@ export const CrmNotificationDrawer: React.FC<CrmNotificationDrawerProps> = ({ is
                         <Link
                           href={`/crm/leads/${item.leadId}`}
                           onClick={onClose}
-                          className="text-[#162a36] hover:underline font-semibold flex items-center gap-1 text-[13px] ml-auto"
+                          className="text-[#123f32] hover:underline font-semibold flex items-center gap-1 text-[13px] ml-auto"
                         >
                           <span>View Lead</span>
                           <ArrowRight className="w-3 h-3" />

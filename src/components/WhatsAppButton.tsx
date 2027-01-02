@@ -11,7 +11,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Evolve & Empower Academy on WhatsApp"
-      className="group fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#1F6E5A] px-4 py-3 text-white shadow-[0_12px_32px_-6px_rgba(22,42,54,0.45)] transition-all duration-300 hover:scale-[1.03] hover:bg-[#195a49]"
+      className="group fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#1F6E5A] px-4 py-3 text-white shadow-[0_12px_32px_-6px_rgba(18,63,50,0.45)] transition-all duration-300 hover:scale-[1.03] hover:bg-[#195a49]"
     >
       <span className="relative flex h-6 w-6 items-center justify-center">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300/50" />

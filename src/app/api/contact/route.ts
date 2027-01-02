@@ -67,14 +67,14 @@ function buildEmailContent(inquiry: {
       ([label, value]) =>
         `<tr><td style="padding:8px 12px;border-bottom:1px solid #e6dfd2;color:#6f8089;font-size:13px;width:110px;">${escapeHtml(
           label
-        )}</td><td style="padding:8px 12px;border-bottom:1px solid #e6dfd2;color:#162a36;font-size:14px;">${escapeHtml(
+        )}</td><td style="padding:8px 12px;border-bottom:1px solid #e6dfd2;color:#123f32;font-size:14px;">${escapeHtml(
           value
         ).replaceAll("\n", "<br/>")}</td></tr>`
     )
     .join("");
 
   const html = `
-    <div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:0 auto;color:#162a36;">
+    <div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:0 auto;color:#123f32;">
       <h2 style="margin:0 0 16px;font-size:20px;">New Consultation Enquiry</h2>
       <table style="width:100%;border-collapse:collapse;border:1px solid #e6dfd2;border-radius:8px;overflow:hidden;">
         ${htmlRows}

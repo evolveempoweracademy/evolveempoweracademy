@@ -12,15 +12,15 @@
 
   --crm-border-subtle: #E8E7E0;
   --crm-border-card: #E2E0D8;
-  --crm-border-active: #162a36;
+  --crm-border-active: #123f32;
 
-  --crm-text-primary: #162a36;
+  --crm-text-primary: #123f32;
   --crm-text-secondary: #4a5d68;
   --crm-text-muted: #6f8089;
   --crm-text-dim: #C8C5BC;
 
-  --crm-accent-primary: #162a36;
-  --crm-accent-hover: #0f1f28;
+  --crm-accent-primary: #123f32;
+  --crm-accent-hover: #0e3328;
   --crm-accent-light: #f6eedf;
   --crm-accent-subtle: #ead9bc;
 
@@ -119,7 +119,7 @@
   border-radius: 9999px;
 }
 .crm-root ::-webkit-scrollbar-thumb:hover {
-  background: #162a36;
+  background: #123f32;
 }
 
 .crm-top-scroller::-webkit-scrollbar {
@@ -134,5 +134,5 @@
   border-radius: 9999px;
 }
 .crm-top-scroller::-webkit-scrollbar-thumb:hover {
-  background: #162a36;
+  background: #123f32;
 }

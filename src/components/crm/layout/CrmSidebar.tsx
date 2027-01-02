@@ -93,7 +93,7 @@ export const CrmSidebar: React.FC<CrmSidebarProps> = ({ employee, onCloseMobile 
             <span className="font-bold text-base tracking-tight text-[#111827] font-sans block leading-none">
               Evolve & Empower Academy
             </span>
-            <span className="text-xs font-bold text-[#162a36] uppercase tracking-wider block mt-1 leading-none">
+            <span className="text-xs font-bold text-[#123f32] uppercase tracking-wider block mt-1 leading-none">
               SALES CRM
             </span>
           </div>
@@ -113,15 +113,15 @@ export const CrmSidebar: React.FC<CrmSidebarProps> = ({ employee, onCloseMobile 
                 onClick={onCloseMobile}
                 className={`relative flex items-center justify-between px-3 py-2.5 rounded-xl text-[15px] font-semibold transition-all ${
                   item.isActive
-                    ? "text-[#162a36] bg-[#f6eedf]"
-                    : "text-[#6B7280] hover:text-[#162a36] hover:bg-[#f2ede3]"
+                    ? "text-[#123f32] bg-[#f6eedf]"
+                    : "text-[#6B7280] hover:text-[#123f32] hover:bg-[#f2ede3]"
                 }`}
               >
                 {item.isActive && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[#162a36] rounded-r-full" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[#123f32] rounded-r-full" />
                 )}
                 <div className="flex items-center gap-3">
-                  <span className={item.isActive ? "text-[#162a36]" : "text-[#9CA3AF]"}>
+                  <span className={item.isActive ? "text-[#123f32]" : "text-[#9CA3AF]"}>
                     {item.icon}
                   </span>
                   <span>{item.label}</span>
@@ -141,7 +141,7 @@ export const CrmSidebar: React.FC<CrmSidebarProps> = ({ employee, onCloseMobile 
                 key={item.label}
                 href={item.href}
                 onClick={onCloseMobile}
-                className="relative flex items-center justify-between px-3 py-2.5 rounded-xl text-[15px] font-semibold transition-all text-[#6B7280] hover:text-[#162a36] hover:bg-[#f2ede3]"
+                className="relative flex items-center justify-between px-3 py-2.5 rounded-xl text-[15px] font-semibold transition-all text-[#6B7280] hover:text-[#123f32] hover:bg-[#f2ede3]"
               >
                 <div className="flex items-center gap-3">
                   <span className="text-[#9CA3AF]">{item.icon}</span>
@@ -157,14 +157,14 @@ export const CrmSidebar: React.FC<CrmSidebarProps> = ({ employee, onCloseMobile 
         <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#F3F0E8] via-[#f6eedf] to-[#E6EDE8] border border-[#ead9bc] relative overflow-hidden">
           <div className="flex items-start justify-between mb-2.5">
             <div>
-              <div className="font-bold text-sm text-[#162a36] leading-snug">
+              <div className="font-bold text-sm text-[#123f32] leading-snug">
                 {employee?.name || "Sales Rep"}
               </div>
               <div className="text-xs text-[#6B7280] mt-0.5">
                 {employee?.employeeCode || ""}
               </div>
             </div>
-            <div className="w-7 h-7 rounded-full bg-[#162a36] text-white flex items-center justify-center shadow-md">
+            <div className="w-7 h-7 rounded-full bg-[#123f32] text-white flex items-center justify-center shadow-md">
               <Rocket className="w-3.5 h-3.5" />
             </div>
           </div>
@@ -177,7 +177,7 @@ export const CrmSidebar: React.FC<CrmSidebarProps> = ({ employee, onCloseMobile 
             className="w-full py-1.5 px-3 rounded-xl bg-white hover:bg-[#FAFAFA] text-[#111827] text-sm font-semibold flex items-center justify-center gap-1.5 shadow-xs border border-white transition-all cursor-pointer"
           >
             <span>Sign Out</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#162a36]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#123f32]" />
           </button>
         </div>
       </div>
