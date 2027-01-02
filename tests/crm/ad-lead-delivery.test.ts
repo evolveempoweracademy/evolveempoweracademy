@@ -52,19 +52,34 @@ describe("Academy enquiry capture", () => {
   const enquiry = (extra = {}) => new Request("http://localhost/api/contact", { method: "POST", body: JSON.stringify({ name: "Test Student", phone: "9000000000", program: "Aviation Professional Excellence", ...extra }), headers: { "Content-Type": "application/json" } });
   it("captures course and paid-source attribution from website enquiries", async () => {
     const response = await websiteLead(enquiry({ attribution: { utm_source: "instagram", utm_medium: "paid_social", utm_campaign: "aviation-pune" } }));
-    expect(await response.json()).toMatchObject({ leadSaved: true });
+    expect(await response.json()).toMatchObject({ leadSaved: true, confirmationPath: "/contact/thank-you" });
+    expect(response.headers.get("set-cookie")).toMatch(/eea_enquiry_received=1; Path=\/contact\/thank-you;.*HttpOnly/i);
     expect(ingest).toHaveBeenCalledWith(expect.objectContaining({ source: "META_ADS", productCategory: "Aviation Professional Excellence", sourceDetail: "aviation-pune" }));
   });
   it("does not report a saved enquiry if the database fails", async () => {
     ingest.mockRejectedValue(new Error("Temporary failure"));
-    expect((await websiteLead(enquiry())).status).toBe(503);
+    const response = await websiteLead(enquiry());
+    expect(response.status).toBe(503);
+    expect(response.headers.get("set-cookie")).toBeNull();
   });
   it("keeps a successful CRM receipt when optional email delivery fails", async () => {
     vi.stubEnv("RESEND_API_KEY", "test-email-key");
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Email unavailable")));
     const response = await websiteLead(enquiry());
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ leadSaved: true, emailSent: false });
+    expect(await response.json()).toMatchObject({ leadSaved: true, emailSent: false, confirmationPath: "/contact/thank-you" });
+  });
+  it("does not issue a confirmation for a honeypot or WhatsApp-only handoff", async () => {
+    const blocked = await websiteLead(enquiry({ website: "spam" }));
+    vi.stubEnv("CRM_DATABASE_URL", "");
+    const handoff = await websiteLead(enquiry());
+    for (const response of [blocked, handoff]) {
+      const result = await response.json();
+      expect(result.leadSaved).toBe(false);
+      expect(result).not.toHaveProperty("confirmationPath");
+      expect(response.headers.get("set-cookie")).toBeNull();
+    }
+    expect(ingest).not.toHaveBeenCalled();
   });
 });
 

@@ -6,7 +6,7 @@ import { X, CheckCircle2, ArrowUpRight, Loader2 } from "lucide-react";
 import { useConsultation } from "./ConsultationContext";
 import { COURSES, SITE } from "@/data/site-data";
 import { captureLeadAttribution } from "@/lib/lead-attribution";
-import { buildInquiryWhatsappUrl } from "@/lib/inquiry";
+import { buildInquiryWhatsappUrl, ENQUIRY_CONFIRMATION_PATH } from "@/lib/inquiry";
 
 export function ConsultationModal() {
   const { isOpen, selectedCourse, setSelectedCourse, closeModal } = useConsultation();
@@ -55,6 +55,10 @@ export function ConsultationModal() {
       if (!res.ok) {
         setStatus("error");
         setErrorMsg(data.error || "Please double-check your details and try again.");
+        return;
+      }
+      if (data.leadSaved && data.confirmationPath === ENQUIRY_CONFIRMATION_PATH) {
+        window.location.assign(ENQUIRY_CONFIRMATION_PATH);
         return;
       }
       setEmailSent(Boolean(data.emailSent || data.leadSaved));

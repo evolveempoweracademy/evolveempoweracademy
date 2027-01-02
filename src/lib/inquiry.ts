@@ -1,5 +1,8 @@
 import { SITE } from "@/data/site-data";
 
+export const ENQUIRY_CONFIRMATION_PATH = "/contact/thank-you";
+export const ENQUIRY_CONFIRMATION_COOKIE = "eea_enquiry_received";
+
 export interface InquiryPayload {
   name: string;
   phone: string;

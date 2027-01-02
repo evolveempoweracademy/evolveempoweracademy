@@ -4,7 +4,7 @@ import { attributionSource } from "@/lib/lead-attribution";
 import { ingestInboundLead } from "@/lib/crm/inbound-leads";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { SITE } from "@/data/site-data";
-import { buildInquiryWhatsappUrl } from "@/lib/inquiry";
+import { buildInquiryWhatsappUrl, ENQUIRY_CONFIRMATION_COOKIE, ENQUIRY_CONFIRMATION_PATH } from "@/lib/inquiry";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your full name.").max(120),
@@ -84,6 +84,29 @@ function buildEmailContent(inquiry: {
   `.trim();
 
   return { text, html };
+}
+
+function enquiryResponse(req: Request, result: {
+  emailSent: boolean;
+  leadSaved: boolean;
+  whatsappUrl: string;
+  message?: string;
+}) {
+  const response = NextResponse.json({
+    ok: true,
+    ...result,
+    ...(result.leadSaved ? { confirmationPath: ENQUIRY_CONFIRMATION_PATH } : {}),
+  });
+  if (result.leadSaved) {
+    response.cookies.set(ENQUIRY_CONFIRMATION_COOKIE, "1", {
+      path: ENQUIRY_CONFIRMATION_PATH,
+      httpOnly: true,
+      sameSite: "lax",
+      secure: new URL(req.url).protocol === "https:",
+      maxAge: 180,
+    });
+  }
+  return response;
 }
 
 export async function POST(req: Request) {
@@ -170,7 +193,7 @@ export async function POST(req: Request) {
       }).catch(() => null);
 
       if (!resendRes?.ok && leadSaved) {
-        return NextResponse.json({ ok: true, leadSaved: true, emailSent: false, whatsappUrl });
+        return enquiryResponse(req, { leadSaved: true, emailSent: false, whatsappUrl });
       }
       if (!resendRes?.ok) {
         const detail = resendRes ? await resendRes.text().catch(() => "") : "Network error";
@@ -185,30 +208,22 @@ export async function POST(req: Request) {
       }
 
       console.info("[contact-inquiry] Email delivered via Resend:", JSON.stringify({ name: inquiry.name, program: inquiry.program, to }));
-      return NextResponse.json(
-        {
-          ok: true,
-          emailSent: true,
-          leadSaved,
-          whatsappUrl,
-          message: "Thank you for reaching out. Your enquiry has been emailed to our counselling team.",
-        },
-        { status: 200 }
-      );
+      return enquiryResponse(req, {
+        emailSent: true,
+        leadSaved,
+        whatsappUrl,
+        message: "Thank you for reaching out. Your enquiry has been emailed to our counselling team.",
+      });
     }
 
     if (!leadSaved) console.warn("[contact-inquiry] Delivery not configured; offering WhatsApp handoff.");
 
-    return NextResponse.json(
-      {
-        ok: true,
-        emailSent: false,
-        leadSaved,
-        whatsappUrl,
-        message: leadSaved ? "Your enquiry has been received by our counselling team." : "Please tap Open WhatsApp below to send your pre-filled enquiry directly to our team.",
-      },
-      { status: 200 }
-    );
+    return enquiryResponse(req, {
+      emailSent: false,
+      leadSaved,
+      whatsappUrl,
+      message: leadSaved ? "Your enquiry has been received by our counselling team." : "Please tap Open WhatsApp below to send your pre-filled enquiry directly to our team.",
+    });
   } catch {
     return NextResponse.json(
       { error: "Unable to process your request. Please try again." },

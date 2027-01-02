@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { CheckCircle2, Loader2, ArrowUpRight } from "lucide-react";
 import { COURSES, SITE } from "@/data/site-data";
 import { captureLeadAttribution } from "@/lib/lead-attribution";
-import { buildInquiryWhatsappUrl } from "@/lib/inquiry";
+import { buildInquiryWhatsappUrl, ENQUIRY_CONFIRMATION_PATH } from "@/lib/inquiry";
 
 interface ContactFormProps {
   defaultProgram?: string;
@@ -42,6 +42,10 @@ export function ContactForm({
       if (!res.ok) {
         setStatus("error");
         setErrorMsg(data.error || "Please check your details and try again.");
+        return;
+      }
+      if (data.leadSaved && data.confirmationPath === ENQUIRY_CONFIRMATION_PATH) {
+        window.location.assign(ENQUIRY_CONFIRMATION_PATH);
         return;
       }
       setEmailSent(Boolean(data.emailSent || data.leadSaved));
