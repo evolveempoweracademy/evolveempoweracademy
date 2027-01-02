@@ -161,7 +161,7 @@ const DRIVE: ReadonlyArray<readonly [number, number]> = [
   [1.0, HOLD_TIME],
 ];
 
-type BeatId = "cold" | "distance" | "final";
+type BeatId = "cold" | "inside" | "distance" | "final";
 type Beat = {
   in: readonly [number, number];
   out?: readonly [number, number];
@@ -169,7 +169,8 @@ type Beat = {
 };
 
 const BEATS: Record<BeatId, Beat> = {
-  cold: { in: [-1, 0], out: [0.04, 0.095] },
+  cold: { in: [-1, 0], out: [0.032, 0.072] },
+  inside: { in: [0.088, 0.14], out: [0.195, 0.24] },
   distance: { in: [0.548, 0.635], rise: true, out: [0.73, 0.795] },
   final: { in: [0.83, 0.905] },
 };
@@ -532,10 +533,17 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
                 <Split text="*Your* *future* *starts* *here.*" />
               </span>
             </h1>
-            <p className="air-note air-cold-sub" data-l>
+          </div>
+
+          <div className="air-beat air-inside" data-beat="inside">
+            <p className="air-inside-lead" data-l data-delay="0">
               <span className="air-w" data-w>
-                Your journey to confidence, excellence and career success starts here. Find the
-                right course, discover your strengths and take the next step with EEA.
+                Your journey to confidence, excellence and career success starts here.
+              </span>
+            </p>
+            <p className="air-note air-cold-sub" data-l data-delay="1">
+              <span className="air-w" data-w>
+                Find the right course, discover your strengths and take the next step with EEA.
               </span>
             </p>
           </div>
@@ -621,10 +629,6 @@ function CharterStill({ onBookClick }: CabinToSkyFilmHeroProps) {
               <span>is limitless.</span>
               <span className="accent">Your future starts here.</span>
             </h1>
-            <p className="air-note air-cold-sub">
-              Your journey to confidence, excellence and career success starts here. Find the right
-              course, discover your strengths and take the next step with EEA.
-            </p>
           </div>
         </div>
       </section>
@@ -857,12 +861,23 @@ const CSS = `
   text-shadow: var(--air-lift);
 }
 
+.ctsf .air-inside-lead {
+  margin: 0;
+  max-width: min(26ch, calc(100vw - 44px));
+  font-size: clamp(22px, 2.35vw, 34px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--air-type);
+  text-shadow: 0 2px 24px rgb(15 23 30 / 0.6);
+}
+
 .ctsf .air-cold-sub {
-  max-width: min(36ch, calc(100vw - 44px));
-  font-size: clamp(13px, 1.05vw, 15px);
+  max-width: min(38ch, calc(100vw - 44px));
+  font-size: clamp(14px, 1.15vw, 16px);
   line-height: 1.5;
   white-space: normal;
-  text-shadow: 0 1px 18px rgb(15 23 30 / 0.55);
+  text-shadow: 0 1px 18px rgb(15 23 30 / 0.6);
 }
 
 .ctsf .air-cta-wrap {
@@ -898,7 +913,8 @@ const CSS = `
   display: none;
 }
 
-.ctsf .air-cold {
+.ctsf .air-cold,
+.ctsf .air-inside {
   left: max(var(--g), calc(var(--fl) + var(--fw) * 0.06));
   top: max(calc(var(--nav-offset) + 38px), calc(var(--ft) + var(--fh) * 0.16));
 }
@@ -931,7 +947,8 @@ const CSS = `
     font-size: clamp(34px, 9.8vw, 48px);
   }
 
-  .ctsf .air-cold {
+  .ctsf .air-cold,
+  .ctsf .air-inside {
     left: var(--g);
     top: auto;
     bottom: calc(var(--toolbar) + env(safe-area-inset-bottom, 0px) + 10svh);
