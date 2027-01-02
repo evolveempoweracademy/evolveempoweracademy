@@ -7,7 +7,6 @@ import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import { FAQS, FOUNDER, MOUSUMI_DEB, REVIEWS, SITE } from "@/data/site-data";
 import { HeroSection } from "@/components/HeroSection";
 import { FlagshipSection } from "@/components/FlagshipSection";
-import { CertificatesGallery } from "@/components/CertificatesGallery";
 import { FrequentlyAskedQuestions } from "@/components/sections/frequently-asked-questions/FrequentlyAskedQuestions";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Reveal } from "@/components/MotionPrimitives";
@@ -25,7 +24,7 @@ export default function HomePage() {
       {/* 2. Professional Excellence & Wellbeing Programmes */}
       <FlagshipSection />
 
-      {/* 3. Trainers (Dr. Nabanita Dey & Mousumi Deb) + Our Certificates */}
+      {/* 3. Trainers (Dr. Nabanita Dey & Mousumi Deb) */}
       <section className="bg-ivory-100 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -97,13 +96,6 @@ export default function HomePage() {
                 </div>
               </article>
             </Reveal>
-          </div>
-
-          <div className="mt-20 border-t border-ivory-300 pt-14">
-            <h3 className="mb-10 text-center font-display text-3xl font-semibold text-navy-900 sm:text-4xl">
-              Our Certificates
-            </h3>
-            <CertificatesGallery />
           </div>
         </div>
       </section>
