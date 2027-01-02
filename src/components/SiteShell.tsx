@@ -9,6 +9,7 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ConsultationModal } from "./ConsultationModal";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { CookieConsent } from "./CookieConsent";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -24,6 +25,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <Footer />
         <ConsultationModal />
         <WhatsAppButton />
+        <CookieConsent />
       </ConsultationProvider>
     </MotionConfig>
   );

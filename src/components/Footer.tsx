@@ -131,7 +131,15 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-ivory-200/55 sm:flex-row sm:items-center">
           <p>© {year} {SITE.name}. All rights reserved.</p>
-          <p>{SITE.addressShort}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/privacy-policy" className="transition-colors hover:text-ivory-50">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-and-conditions" className="transition-colors hover:text-ivory-50">
+              Terms &amp; Conditions
+            </Link>
+            <span>{SITE.addressShort}</span>
+          </div>
         </div>
       </div>
     </footer>
