@@ -161,7 +161,7 @@ const DRIVE: ReadonlyArray<readonly [number, number]> = [
   [1.0, HOLD_TIME],
 ];
 
-type BeatId = "cold" | "inside" | "distance" | "final";
+type BeatId = "cold" | "distance" | "final";
 type Beat = {
   in: readonly [number, number];
   out?: readonly [number, number];
@@ -169,8 +169,7 @@ type Beat = {
 };
 
 const BEATS: Record<BeatId, Beat> = {
-  cold: { in: [-1, 0], out: [0.025, 0.06] },
-  inside: { in: [0.14, 0.19], out: [0.23, 0.27] },
+  cold: { in: [-1, 0], out: [0.032, 0.075] },
   distance: { in: [0.548, 0.635], rise: true, out: [0.73, 0.795] },
   final: { in: [0.83, 0.905] },
 };
@@ -535,26 +534,16 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
             </h1>
           </div>
 
-          <div className="air-beat air-inside" data-beat="inside">
-            <h2 className="air-head air-head--wrap air-head--shadow">
-              <span data-l data-delay="0">
-                <span className="air-w" data-w>
-                  Your journey to confidence, excellence and career success starts here.
-                </span>
-              </span>
-            </h2>
-          </div>
-
           <div className="air-beat air-distance" data-beat="distance">
-            <h2 className="air-head">
+            <h2 className="air-head air-head--wrap air-head--shadow">
               <span data-l data-rise>
-                Careers
+                Your journey to confidence,
               </span>
               <span data-l data-rise>
-                take flight
+                excellence and career
               </span>
               <span data-l data-rise>
-                here.
+                success starts here.
               </span>
             </h2>
           </div>
@@ -903,14 +892,13 @@ const CSS = `
   display: none;
 }
 
-.ctsf .air-cold,
-.ctsf .air-inside {
+.ctsf .air-cold {
   left: max(var(--g), calc(var(--fl) + var(--fw) * 0.06));
   top: max(calc(var(--nav-offset) + 38px), calc(var(--ft) + var(--fh) * 0.16));
 }
 
 .ctsf .air-distance {
-  left: calc(var(--fl) + var(--fw) * 0.565);
+  right: max(var(--g), calc(var(--fl) + var(--fw) * 0.06));
   top: max(calc(var(--nav-offset) + 34px), calc(var(--ft) + var(--fh) * 0.12));
 }
 
@@ -937,8 +925,7 @@ const CSS = `
     max-width: calc(100vw - 44px);
   }
 
-  .ctsf .air-cold,
-  .ctsf .air-inside {
+  .ctsf .air-cold {
     left: var(--g);
     top: auto;
     bottom: calc(var(--toolbar) + env(safe-area-inset-bottom, 0px) + 10svh);
@@ -947,6 +934,7 @@ const CSS = `
   .ctsf .air-distance,
   .ctsf .air-final {
     left: var(--g);
+    right: auto;
     top: calc(var(--nav-offset) + env(safe-area-inset-top, 0px) + 6svh);
   }
 
