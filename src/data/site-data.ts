@@ -312,6 +312,49 @@ export const FLAGSHIP_COURSE = {
   ],
 };
 
+export const PROGRAMME_PHOTOS = {
+  // Pexels photo 32829123
+  aviation: {
+    image: "/images/aviation-cabin-service.jpg",
+    imageAlt: "Two cabin crew members working in the aisle of a passenger aircraft",
+  },
+  // Pexels photo 37680832
+  hospitality: {
+    image: "/images/hospitality-hotel-reception.jpg",
+    imageAlt: "A hotel receptionist speaking with a guest at the front desk",
+  },
+  // Pexels photo 5668762
+  corporate: {
+    image: "/images/corporate-team-presentation.jpg",
+    imageAlt: "A woman explaining a chart on a whiteboard to her colleagues",
+  },
+  // Pexels photo 4344878
+  interview: {
+    image: "/images/career-interview.jpg",
+    imageAlt: "A candidate speaking with two interviewers across a table",
+  },
+  // Pexels photo 23496668
+  group: {
+    image: "/images/personality-group-discussion.jpg",
+    imageAlt: "Four young adults talking and smiling around a table",
+  },
+  // Pexels photo 5212669
+  digitalWellbeing: {
+    image: "/images/digital-wellbeing-teens-phone.jpg",
+    imageAlt: "Students gathered around a smartphone at a classroom table",
+  },
+  // Pexels photo 6957977
+  mindfulness: {
+    image: "/images/mindfulness-meditation-practice.jpg",
+    imageAlt: "A young woman sitting cross-legged on a mat with her eyes closed",
+  },
+  // Pexels photo 14751166
+  resilience: {
+    image: "/images/wellbeing-journaling.jpg",
+    imageAlt: "A young woman writing in a journal by a window",
+  },
+} as const;
+
 export const COURSES: Course[] = [
   {
     slug: "aviation-professional-excellence",
@@ -330,8 +373,7 @@ export const COURSES: Course[] = [
     format: "Classroom · Viman Nagar, Pune",
     level: "Eligibility: 10+2 or equivalent",
     fee: "₹85,000",
-    image: "/images/orbit-aviation.jpg",
-    imageAlt: "Indian cabin crew member in a tailored navy blazer beside sunlit airport terminal windows",
+    ...PROGRAMME_PHOTOS.aviation,
     featured: true,
     highlights: [
       "1. The aviation industry",
@@ -362,8 +404,7 @@ export const COURSES: Course[] = [
     format: "Classroom · Viman Nagar, Pune",
     level: "Eligibility: 10+2 or equivalent",
     fee: "₹85,000",
-    image: "/images/orbit-grooming.jpg",
-    imageAlt: "Poised Indian woman refining hospitality grooming and presentation in a sunlit studio",
+    ...PROGRAMME_PHOTOS.hospitality,
     featured: true,
     highlights: [
       "1. The hospitality industry",
@@ -394,8 +435,7 @@ export const COURSES: Course[] = [
     format: "Classroom · Viman Nagar, Pune",
     level: "Eligibility: 10+2 or equivalent",
     fee: "₹85,000",
-    image: "/images/leadership-coaching.jpg",
-    imageAlt: "Indian executive mentor guiding young professionals around a sunlit conference table",
+    ...PROGRAMME_PHOTOS.corporate,
     featured: true,
     highlights: [
       "1. The corporate workplace",
@@ -426,8 +466,7 @@ export const COURSES: Course[] = [
     format: "Classroom · Viman Nagar, Pune",
     level: "Eligibility: 10+2; any industry",
     fee: "₹1,20,000",
-    image: "/images/interview-prep.jpg",
-    imageAlt: "Supportive one-on-one career readiness mentoring session across a wooden desk",
+    ...PROGRAMME_PHOTOS.interview,
     highlights: [
       "1. Know yourself",
       "2. Career mapping",
@@ -457,8 +496,7 @@ export const COURSES: Course[] = [
     format: "Classroom · Viman Nagar, Pune",
     level: "Age 16+ · No qualification required",
     fee: "₹24,999",
-    image: "/images/program-personality.jpg",
-    imageAlt: "Small-group personality development and presence workshop in a sunlit Pune classroom",
+    ...PROGRAMME_PHOTOS.group,
     highlights: [
       "1. IQ: Think Smart",
       "2. EQ: Connect Deeply",
@@ -491,8 +529,7 @@ export const COURSES: Course[] = [
     format: "Online",
     level: "Ages 13–19",
     fee: "₹15,000",
-    image: "/images/program-soft-skills.jpg",
-    imageAlt: "Young Indian students collaborating thoughtfully in a bright sunlit study room",
+    ...PROGRAMME_PHOTOS.digitalWellbeing,
     highlights: [
       "1. My digital life",
       "2. Social media and self-esteem",
@@ -519,8 +556,7 @@ export const COURSES: Course[] = [
     format: "Online",
     level: "Ages 13–22",
     fee: "₹15,000",
-    image: "/images/orbit-yoga.jpg",
-    imageAlt: "Calm mindfulness and breathing meditation practice in a sunlit wooden studio",
+    ...PROGRAMME_PHOTOS.mindfulness,
     highlights: [
       "1. Understanding stress",
       "2. Breath and body",
@@ -548,8 +584,7 @@ export const COURSES: Course[] = [
     format: "Online",
     level: "Ages 16–28",
     fee: "₹15,000",
-    image: "/images/spoken-english.jpg",
-    imageAlt: "Calm, supportive mentorship conversation in a sunlit warm studio",
+    ...PROGRAMME_PHOTOS.resilience,
     highlights: [
       "1. Understanding resilience",
       "2. Managing emotions",
@@ -576,8 +611,9 @@ export const COURSES: Course[] = [
     format: "Online",
     level: "Ages 13–19",
     fee: "₹15,000",
-    image: "/images/orbit-speaking.jpg",
-    imageAlt: "Young Indian learners having an open supportive discussion around a sunlit oak table",
+    // Pexels photo 8055796.
+    image: "/images/adolescent-self-care-notebook.jpg",
+    imageAlt: "A teenager writing in a notebook at the kitchen table",
     highlights: [
       "1. Caring for my body",
       "2. Understanding my feelings",

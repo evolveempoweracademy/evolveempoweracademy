@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageSchema } from "@/components/StructuredData";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SITE } from "@/data/site-data";
+import { PROGRAMME_PHOTOS, SITE } from "@/data/site-data";
 import { ConsultationTrigger } from "@/components/ConsultationTrigger";
 import { Reveal } from "@/components/MotionPrimitives";
 
@@ -131,11 +131,11 @@ export default function CareerReadinessCentrePage() {
             <Reveal delay={0.08} className="lg:col-span-6">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-ivory-300 bg-navy-900 shadow-[0_28px_60px_-28px_rgba(18,63,50,0.25)]">
                 <Image
-                  src="/images/interview-prep.jpg"
-                  alt="One-on-one career counselling and mock interview preparation at Evolve & Empower Academy"
+                  src={PROGRAMME_PHOTOS.interview.image}
+                  alt={PROGRAMME_PHOTOS.interview.imageAlt}
                   fill
                   sizes="(min-width: 1024px) 580px, 100vw"
-                  className="object-cover object-[60%_35%]"
+                  className="object-cover object-[50%_40%]"
                 />
               </div>
             </Reveal>

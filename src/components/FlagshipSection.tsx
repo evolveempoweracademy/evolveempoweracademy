@@ -14,24 +14,24 @@ const CARD_STYLE: Record<
   { position: string; tone: StickyScrollCardItem["tone"]; displayTitle?: string }
 > = {
   "aviation-professional-excellence": {
-    position: "50% 20%",
+    position: "50% 57%",
     tone: "ivory",
   },
   "hospitality-professional-excellence": {
-    position: "62% 22%",
+    position: "44% 48%",
     tone: "navy",
   },
   "corporate-professional-excellence": {
-    position: "50% 32%",
+    position: "55% 50%",
     tone: "linen",
   },
   "professional-readiness-programme-prp": {
-    position: "60% 35%",
+    position: "50% 40%",
     tone: "slate",
     displayTitle: "Professional Readiness Programme (PRP)",
   },
   "personality-excellence-mastery": {
-    position: "52% 48%",
+    position: "50% 50%",
     tone: "sage",
   },
 };

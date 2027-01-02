@@ -27,60 +27,96 @@ import {
 import { COURSES, FOUNDER, MOUSUMI_DEB, SITE } from "@/data/site-data";
 import { ContactForm } from "@/components/ContactForm";
 
-const SPOTLIGHT_MEDIA: Record<string, { lead: string; leadAlt: string; join: string; joinAlt: string }> = {
+type SpotlightMedia = {
+  lead: string;
+  leadAlt: string;
+  leadPosition?: string;
+  join: string;
+  joinAlt: string;
+  joinPosition?: string;
+};
+
+const SPOTLIGHT_MEDIA: Record<string, SpotlightMedia> = {
   "aviation-professional-excellence": {
-    lead: "/images/airport-crew.png",
-    leadAlt: "Airline cabin crew walking together inside an airport terminal",
-    join: "/images/eea-cohort-session.jpg",
-    joinAlt: "Evolve & Empower Academy students in a classroom training session",
+    // Pexels photos 17380464 and 8197545.
+    lead: "/images/aviation-crew-briefing.jpg",
+    leadAlt: "Two uniformed cabin crew members reading inside an aircraft",
+    leadPosition: "50% 42%",
+    join: "/images/aviation-postsecondary-learners.jpg",
+    joinAlt: "Young adult students talking in a college lecture hall",
+    joinPosition: "47% 48%",
   },
   "hospitality-professional-excellence": {
-    lead: "/images/grooming-workshop.jpg",
-    leadAlt: "Hospitality grooming and guest-service workshop",
-    join: "/images/grooming-detail.jpg",
-    joinAlt: "Professional presentation and hospitality etiquette coaching",
+    // Pexels photos 29129767 and 6817137.
+    lead: "/images/hospitality-restaurant-service.jpg",
+    leadAlt: "A young restaurant server holding a tray of food",
+    leadPosition: "50% 39%",
+    join: "/images/hospitality-service-preparation.jpg",
+    joinAlt: "A young server tying his apron before service",
+    joinPosition: "50% 8%",
   },
   "corporate-professional-excellence": {
-    lead: "/images/eea-classroom-lecture.jpg",
-    leadAlt: "Interactive classroom lecture on workplace readiness",
-    join: "/images/group-discussion.jpg",
-    joinAlt: "Professionals practising group discussion and teamwork",
+    // Pexels photos 8117540 and 6238028.
+    lead: "/images/corporate-young-professionals.jpg",
+    leadAlt: "Three young professionals seated together at an office table",
+    leadPosition: "50% 40%",
+    join: "/images/corporate-student-discussion.jpg",
+    joinAlt: "Young adult classmates discussing an exercise around a table",
+    joinPosition: "47% 48%",
   },
   "professional-readiness-programme-prp": {
-    lead: "/images/eea-cohort-session.jpg",
-    leadAlt: "Career readiness cohort during a guided training session",
-    join: "/images/eea-training-room.jpg",
-    joinAlt: "Evolve & Empower Academy classroom in Pune",
+    // Pexels photos 7129040 and 5756759.
+    lead: "/images/career-readiness-working-session.jpg",
+    leadAlt: "A young adult taking notes while working on a laptop",
+    leadPosition: "53% 52%",
+    join: "/images/career-readiness-adult-learners.jpg",
+    joinAlt: "Adult learners of different ages taking part in a group discussion",
+    joinPosition: "50% 67%",
   },
   "personality-excellence-mastery": {
-    lead: "/images/personality-cohort.jpg",
-    leadAlt: "Learners building confidence and presence in a workshop",
-    join: "/images/orbit-speaking.jpg",
-    joinAlt: "Small group practising public speaking and communication",
+    // Pexels photos 5756571 and 33714896.
+    lead: "/images/personality-speaking-practice.jpg",
+    leadAlt: "A speaker addressing a small seated audience",
+    leadPosition: "50% 62%",
+    join: "/images/personality-workshop-attendees.jpg",
+    joinAlt: "Young adults listening together during a workshop",
+    joinPosition: "56% 48%",
   },
   "digital-wellbeing-for-teens": {
-    lead: "/images/group-discussion.jpg",
-    leadAlt: "Teens discussing healthy digital habits together",
-    join: "/images/eea-training-room.jpg",
-    joinAlt: "Guided learning space for online wellbeing sessions",
+    // Pexels photos 8499606 and 8472950.
+    lead: "/images/digital-wellbeing-classmates-reading.jpg",
+    leadAlt: "Three teenage students reading on a school staircase",
+    leadPosition: "50% 50%",
+    join: "/images/digital-wellbeing-teen-online.jpg",
+    joinAlt: "A teenager using a laptop and study notes at home",
+    joinPosition: "55% 50%",
   },
   "mindfulness-mental-resilience": {
-    lead: "/images/yoga-session.jpg",
-    leadAlt: "Mindfulness and breathing practice session",
-    join: "/images/yoga-seminar.jpg",
-    joinAlt: "Guided mindfulness and stress resilience seminar",
+    // Pexels photos 7241487 and 5537486.
+    lead: "/images/mindfulness-teen-stretch.jpg",
+    leadAlt: "A teenager pausing with eyes closed during a gentle stretch",
+    leadPosition: "36% 48%",
+    join: "/images/mindfulness-teen-learner.jpg",
+    joinAlt: "A teenage student holding a workbook and pencil outdoors",
+    joinPosition: "50% 34%",
   },
   "mental-resilience-wellbeing-skills": {
-    lead: "/images/yoga-seminar.jpg",
-    leadAlt: "Interactive resilience and wellbeing seminar",
-    join: "/images/eea-cohort-session.jpg",
-    joinAlt: "Young adults reflecting together during a wellbeing session",
+    // Pexels photos 33714873 and 5676744.
+    lead: "/images/wellbeing-workshop-discussion.jpg",
+    leadAlt: "A young adult speaking while other workshop participants listen",
+    leadPosition: "50% 48%",
+    join: "/images/wellbeing-college-learners.jpg",
+    joinAlt: "A group of college students talking and studying together",
+    joinPosition: "53% 38%",
   },
   "adolescent-self-care-toolkit": {
-    lead: "/images/yoga-session.jpg",
-    leadAlt: "Calm self-care and daily routine practice",
-    join: "/images/personality-cohort.jpg",
-    joinAlt: "Confident teen learners building everyday self-care habits",
+    // Pexels photos 5191189 and 16420352.
+    lead: "/images/adolescent-self-care-movement.jpg",
+    leadAlt: "A group of teenage girls moving together in a dance class",
+    leadPosition: "43% 45%",
+    join: "/images/adolescent-self-care-classmates.jpg",
+    joinAlt: "Three teenage classmates reading together in a library",
+    joinPosition: "51% 46%",
   },
 };
 
@@ -267,6 +303,7 @@ export default async function CourseDetailPage({
                   alt={spotlight.leadAlt}
                   fill
                   sizes="(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw"
+                  style={{ objectPosition: spotlight.leadPosition }}
                   className="object-cover object-top"
                 />
               </div>
@@ -287,6 +324,7 @@ export default async function CourseDetailPage({
                   alt={spotlight.joinAlt}
                   fill
                   sizes="(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw"
+                  style={{ objectPosition: spotlight.joinPosition }}
                   className="object-cover object-top"
                 />
               </div>

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { COURSES, SITE, type Course } from "@/data/site-data";
+import { COURSES, PROGRAMME_PHOTOS, SITE, type Course } from "@/data/site-data";
 
 export const absoluteUrl = (path = "/") => new URL(path, `${SITE.url}/`).href;
 export const ORGANIZATION_ID = `${SITE.url}/#academy`;
 
-export function pageMetadata({ title, description, path, image = "/images/orbit-aviation.jpg", imageAlt = SITE.name }: {
+export function pageMetadata({ title, description, path, image = PROGRAMME_PHOTOS.aviation.image, imageAlt = image === PROGRAMME_PHOTOS.aviation.image ? PROGRAMME_PHOTOS.aviation.imageAlt : SITE.name }: {
   title: string;
   description: string;
   path: string;
