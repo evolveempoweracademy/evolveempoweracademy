@@ -169,8 +169,8 @@ type Beat = {
 };
 
 const BEATS: Record<BeatId, Beat> = {
-  cold: { in: [-1, 0], out: [0.032, 0.072] },
-  inside: { in: [0.088, 0.14], out: [0.195, 0.24] },
+  cold: { in: [-1, 0], out: [0.025, 0.06] },
+  inside: { in: [0.14, 0.19], out: [0.23, 0.27] },
   distance: { in: [0.548, 0.635], rise: true, out: [0.73, 0.795] },
   final: { in: [0.83, 0.905] },
 };
@@ -541,11 +541,6 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
                 Your journey to confidence, excellence and career success starts here.
               </span>
             </p>
-            <p className="air-note air-cold-sub" data-l data-delay="1">
-              <span className="air-w" data-w>
-                Find the right course, discover your strengths and take the next step with EEA.
-              </span>
-            </p>
           </div>
 
           <div className="air-beat air-distance" data-beat="distance">
@@ -563,13 +558,18 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
           </div>
 
           <div className="air-beat air-final" data-beat="final">
-            <h2 className="air-head air-head--big">
+            <h2 className="air-head air-head--final">
+              <span data-l data-delay="0">
+                <Split text="Find the right course," />
+              </span>
               <span data-l data-delay="1">
-                <Split text="The sky looks" />
+                <Split text="discover your strengths" />
               </span>
               <span data-l data-delay="2">
-                <Split text="closer" /> <br className="air-mbr" />
-                <Split text="from *here.*" />
+                <Split text="and take the next step" />
+              </span>
+              <span data-l data-delay="3">
+                <Split text="*with* *EEA.*" />
               </span>
             </h2>
             <p className="air-note" data-l data-delay="4">
@@ -641,12 +641,11 @@ function CharterStill({ onBookClick }: CabinToSkyFilmHeroProps) {
         />
         <div className="air-copy">
           <div className="air-beat air-final">
-            <h2 className="air-head air-head--big">
-              <span>The sky looks</span>
-              <span>
-                closer <br className="air-mbr" />
-                from <span className="accent">here.</span>
-              </span>
+            <h2 className="air-head air-head--final">
+              <span>Find the right course,</span>
+              <span>discover your strengths</span>
+              <span>and take the next step</span>
+              <span className="accent">with EEA.</span>
             </h2>
             <p className="air-note">Evolve &amp; Empower Academy · Pune</p>
             {onBookClick && (
@@ -737,6 +736,7 @@ const CSS = `
   --air-type: #ffffff;
   --air-type-soft: rgb(255 255 255 / 0.88);
   --air-lift: 0 2px 14px rgb(16 24 34 / 0.28);
+  --air-shadow: 0 2px 10px rgb(10 18 26 / 0.62), 0 8px 30px rgb(10 18 26 / 0.55), 0 18px 64px rgb(10 18 26 / 0.42);
 
   --g: clamp(22px, 3.4vw, 56px);
   --nav-offset: 80px;
@@ -852,6 +852,15 @@ const CSS = `
   font-size: min(calc(var(--fw) * 0.044), 7.6svh);
 }
 
+.ctsf .air-head--final {
+  max-width: min(24ch, calc(100vw - 44px));
+  font-size: min(calc(var(--fw) * 0.032), 5.2svh);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  white-space: normal;
+  text-shadow: var(--air-shadow);
+}
+
 .ctsf .air-note {
   margin: clamp(16px, 2svh, 24px) 0 0;
   font-size: 14px;
@@ -861,23 +870,19 @@ const CSS = `
   text-shadow: var(--air-lift);
 }
 
-.ctsf .air-inside-lead {
-  margin: 0;
-  max-width: min(26ch, calc(100vw - 44px));
-  font-size: clamp(22px, 2.35vw, 34px);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
-  color: var(--air-type);
-  text-shadow: 0 2px 24px rgb(15 23 30 / 0.6);
+.ctsf .air-final .air-note {
+  text-shadow: var(--air-shadow);
 }
 
-.ctsf .air-cold-sub {
-  max-width: min(38ch, calc(100vw - 44px));
-  font-size: clamp(14px, 1.15vw, 16px);
-  line-height: 1.5;
-  white-space: normal;
-  text-shadow: 0 1px 18px rgb(15 23 30 / 0.6);
+.ctsf .air-inside-lead {
+  margin: 0;
+  max-width: min(22ch, calc(100vw - 44px));
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--air-type);
+  text-shadow: var(--air-shadow);
 }
 
 .ctsf .air-cta-wrap {
@@ -945,6 +950,16 @@ const CSS = `
 
   .ctsf .air-head--big {
     font-size: clamp(34px, 9.8vw, 48px);
+  }
+
+  .ctsf .air-head--final {
+    max-width: calc(100vw - 44px);
+    font-size: clamp(24px, 6.8vw, 34px);
+  }
+
+  .ctsf .air-inside-lead {
+    max-width: calc(100vw - 44px);
+    font-size: clamp(26px, 7vw, 36px);
   }
 
   .ctsf .air-cold,
