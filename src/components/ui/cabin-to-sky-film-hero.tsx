@@ -523,12 +523,21 @@ function CharterFilm({ onBookClick }: CabinToSkyFilmHeroProps) {
           <div className="air-beat air-cold" data-beat="cold">
             <h1 className="air-head air-head--cold">
               <span data-l>
-                <Split text="Evolve beyond" />
+                <Split text="Your potential" />
               </span>
               <span data-l>
-                <Split text="every *hesitation.*" />
+                <Split text="is limitless." />
+              </span>
+              <span data-l>
+                <Split text="*Your* *future* *starts* *here.*" />
               </span>
             </h1>
+            <p className="air-note air-cold-sub" data-l>
+              <span className="air-w" data-w>
+                Your journey to confidence, excellence and career success starts here. Find the
+                right course, discover your strengths and take the next step with EEA.
+              </span>
+            </p>
           </div>
 
           <div className="air-beat air-distance" data-beat="distance">
@@ -608,11 +617,14 @@ function CharterStill({ onBookClick }: CabinToSkyFilmHeroProps) {
         <div className="air-copy">
           <div className="air-beat air-cold">
             <h1 className="air-head air-head--cold">
-              <span>Evolve beyond</span>
-              <span>
-                every <span className="accent">hesitation.</span>
-              </span>
+              <span>Your potential</span>
+              <span>is limitless.</span>
+              <span className="accent">Your future starts here.</span>
             </h1>
+            <p className="air-note air-cold-sub">
+              Your journey to confidence, excellence and career success starts here. Find the right
+              course, discover your strengths and take the next step with EEA.
+            </p>
           </div>
         </div>
       </section>
@@ -829,7 +841,7 @@ const CSS = `
 }
 
 .ctsf .air-head--cold {
-  font-size: min(calc(var(--fw) * 0.036), 6.4svh);
+  font-size: min(calc(var(--fw) * 0.033), 5.6svh);
 }
 
 .ctsf .air-head--big {
@@ -843,6 +855,14 @@ const CSS = `
   line-height: 1.45;
   color: var(--air-type-soft);
   text-shadow: var(--air-lift);
+}
+
+.ctsf .air-cold-sub {
+  max-width: min(36ch, calc(100vw - 44px));
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.5;
+  white-space: normal;
+  text-shadow: 0 1px 18px rgb(15 23 30 / 0.55);
 }
 
 .ctsf .air-cta-wrap {
@@ -879,8 +899,8 @@ const CSS = `
 }
 
 .ctsf .air-cold {
-  left: max(var(--g), calc(var(--fl) + var(--fw) * 0.095));
-  top: max(calc(var(--nav-offset) + 46px), calc(var(--ft) + var(--fh) * 0.21));
+  left: max(var(--g), calc(var(--fl) + var(--fw) * 0.06));
+  top: max(calc(var(--nav-offset) + 38px), calc(var(--ft) + var(--fh) * 0.16));
 }
 
 .ctsf .air-distance {
@@ -904,7 +924,7 @@ const CSS = `
   }
 
   .ctsf .air-head--cold {
-    font-size: clamp(32px, 9.2vw, 44px);
+    font-size: clamp(28px, 7.8vw, 40px);
   }
 
   .ctsf .air-head--big {
